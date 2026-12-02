@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- KaTeX (LaTeX Math Rendering) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -45,6 +48,21 @@
         }
         .voice-bar {
             animation: pulseBar 0.9s ease-in-out infinite;
+        }
+        u, .sat-underline {
+            text-decoration: underline;
+            text-decoration-thickness: 1.5px;
+            text-underline-offset: 3px;
+            text-decoration-color: currentColor;
+        }
+        .katex {
+            font-size: 1.06em;
+        }
+        .katex-display {
+            margin: 0.6em 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 2px 0;
         }
     </style>
 </head>
@@ -501,58 +519,75 @@
         // ---- English Default Domains & Seeds (Synced with sat.html) ----
         const ENGLISH_DEFAULT_TYPES = [
             {
-                id: "craft_and_structure",
-                code: "1",
-                name: "Craft and Structure",
-                labelZh: "1 Craft and Structure（文章结构与修辞）",
-                color: "violet",
-                categories: [
+                "id": "craft_and_structure",
+                "code": "1",
+                "name": "Craft and Structure",
+                "labelZh": "1 Craft and Structure（文章结构与修辞）",
+                "color": "violet",
+                "categories": [
                     "1.1.1 Sentence Completions（语境填空）",
                     "1.1.2 Meaning in Context（语境词义）",
                     "1.2.1 Overall Purpose / Structure（整体目的/结构）",
                     "1.2.2 Function of the Underlined Sentence（划线句功能）",
-                    "1.3 Cross-Text Connections（双重文本关联题）"
+                    "1.3 Cross-Text Connections（跨文本关联题）"
                 ]
             },
             {
-                id: "information_and_ideas",
-                code: "2",
-                name: "Information and Ideas",
-                labelZh: "2 Information and Ideas（信息与观点）",
-                color: "indigo",
-                categories: [
-                    "2.1.1 Central Ideas（主旨）",
+                "id": "information_and_ideas",
+                "code": "2",
+                "name": "Information and Ideas",
+                "labelZh": "2 Information and Ideas（信息与观点）",
+                "color": "indigo",
+                "categories": [
+                    "2.1.1 Central Ideas（主旨大意）",
                     "2.1.2 Details（细节）",
-                    "2.2.1 Textual Support（文本证据支持）",
-                    "2.2.2 Textual Weaken/Undermine（文本证据削弱）",
-                    "2.2.3 Quantitative（图表数据证据）",
+                    "2.2.1 Textual Support（文本与科学证据支持）",
+                    "2.2.2 Textual Weaken / Undermine（文本证据削弱）",
+                    "2.2.3 Literary Quotation（文学引文证据）",
+                    "2.2.4 Quantitative（图表数据证据）",
                     "2.3 Inferences（逻辑推断题）"
                 ]
             },
             {
-                id: "standard_english_conventions",
-                code: "3",
-                name: "Standard English Conventions",
-                labelZh: "3 Standard English Conventions（标准英语惯例）",
-                color: "emerald",
-                categories: [
-                    "3.1.1.1 Coordination & Subordination（并列与从属连接）",
-                    "3.1.1.2 Comma Splices & Run-on Sentences（逗号拼接与流水句修正）",
-                    "3.1.1.3 Sentence Fragments（残缺句修正）",
+                "id": "standard_english_conventions",
+                "code": "3",
+                "name": "Standard English Conventions",
+                "labelZh": "3 Standard English Conventions（标准英语惯例）",
+                "color": "emerald",
+                "categories": [
+                    "3.1.1.1 Coordination & Subordination（并列与从属分句连接）",
+                    "3.1.1.2 Comma Splices & Run-on Sentences（双独立分句边界与逗号拼接）",
+                    "3.1.2.1 Essential vs. Nonessential & Appositives（限定/非限定成分、同位语与冗余标点）",
+                    "3.1.2.2 Nonrestrictive Relative Clauses（非限制性定语从句标点）",
+                    "3.1.2.3 Parenthetical & Nonrestrictive Elements（非限制性插入语成对标点）",
+                    "3.1.3.1 Colons（冒号引出解释或列表）",
+                    "3.1.3.2 Dashes（单破折号与双破折号用法）",
+                    "3.1.3.3 Complex Lists（复杂列举项分号分隔）",
+                    "3.1.3.4 End-of-Sentence Punctuation（句末标点规范）",
                     "3.2.1 Finite vs. Nonfinite Verbs（谓语动词与非谓语动词辨析）",
-                    "3.2.2 Subject-Verb Agreement（主谓一致）"
+                    "3.2.2 Subject-Verb Agreement（主谓一致）",
+                    "3.2.3 Verb Tense and Aspect（动词时态与体）",
+                    "3.2.4 Pronoun-Antecedent Agreement（代词指代一致）",
+                    "3.2.5 Subject-Modifier Placement / Dangling Modifiers（逻辑主语一致与悬垂修饰语）",
+                    "3.2.6 Plurals vs. Possessives（名词复数与所有格）"
                 ]
             },
             {
-                id: "expression_of_ideas",
-                code: "4",
-                name: "Expression of Ideas",
-                labelZh: "4 Expression of Ideas（观点表达）",
-                color: "amber",
-                categories: [
+                "id": "expression_of_ideas",
+                "code": "4",
+                "name": "Expression of Ideas",
+                "labelZh": "4 Expression of Ideas（观点表达）",
+                "color": "amber",
+                "categories": [
                     "4.1.1 Contrast / Concession（转折与让步）",
                     "4.1.2 Cause and Effect（因果与推演）",
-                    "4.2.1 Contrast / Compare（对比或比较两者异同）"
+                    "4.1.3 Continuation / Addition（顺承与递进）",
+                    "4.1.4 Illustration / Sequence（举例与顺序）",
+                    "4.2.1 Compare / Contrast（对比异同 / 强调共性与差异）",
+                    "4.2.2 Introduce a Subject / Concept / Context（介绍主题、概念或背景）",
+                    "4.2.3 Present Findings / Explain a Process（呈现研究结论或解释机制）",
+                    "4.2.4 Support / Refute a Claim with Evidence（举证支撑或反驳观点）",
+                    "4.2.5 Specify / Emphasize a Fact or Detail（指定或强调特定事实/细节）"
                 ]
             }
         ];
@@ -563,7 +598,7 @@
                 questionType: "information_and_ideas",
                 answerType: "mcq",
                 title: "Rooftop Gardens & Urban Cooling",
-                category: "2.2.2 Textual Weaken/Undermine（文本证据削弱）",
+                category: "2.2.2 Textual Weaken / Undermine（文本证据削弱）",
                 difficulty: "medium",
                 passage: "Urban planners in Metropolis recently noted that commercial buildings with rooftop gardens had summer cooling costs averaging 18% lower than nearby buildings without rooftop gardens. Based on this comparison, the planners concluded that installing vegetation on roofs directly causes substantial reductions in air-conditioning energy use.",
                 question: "Which finding, if true, would most directly weaken the urban planners' conclusion?",
@@ -654,8 +689,8 @@
                 title: "Linear Equations: Isolating x",
                 category: "1.1.1 Solving Linear Equations in One Variable（一元一次方程基础求解）",
                 difficulty: "easy",
-                passage: "Consider the linear equation:\n3(2x - 5) + 4 = 2x + 9",
-                question: "What value of x satisfies the equation above?",
+                passage: "Consider the linear equation:\n$$3(2x - 5) + 4 = 2x + 9$$",
+                question: "What value of $x$ satisfies the equation above?",
                 options: ["3", "4", "5", "6"],
                 correctIndex: 2,
                 hint: "Distribute the 3 across (2x - 5) first, combine like terms on the left side, and then move all x terms to one side.",
@@ -668,8 +703,8 @@
                 title: "Linear Systems: Infinitely Many Solutions",
                 category: "1.4.2 Number of Solutions: Linear Systems（含参方程组解的个数）",
                 difficulty: "medium",
-                passage: "In the system of equations below, k is a constant:\n4x - 6y = 12\nkx + 9y = -18",
-                question: "If the system has infinitely many solutions, what is the value of k?",
+                passage: "In the system of equations below, $k$ is a constant:\n$$4x - 6y = 12$$\n$$kx + 9y = -18$$",
+                question: "If the system has infinitely many solutions, what is the value of $k$?",
                 options: [],
                 correctIndex: null,
                 correctAnswer: "-6",
@@ -695,7 +730,8 @@
                     ATTEMPTS: "sat_db_attempts_v1",
                     CONFIG: "sat_db_config_v1",
                     PRACTICE_SETS: "sat_db_practice_sets_v1",
-                    SET_PROGRESS: "sat_db_set_progress_v1"
+                    SET_PROGRESS: "sat_db_set_progress_v1",
+                    GCLOUD_TTS_CONFIG: "sat_gcloud_tts_config_v1"
                 },
                 audioIdbName: "sat_logic_audio_db_v1",
                 defaultTypeId: "craft_and_structure",
@@ -735,7 +771,8 @@
                     ATTEMPTS: "sat_math_db_attempts_v1",
                     CONFIG: "sat_math_db_config_v1",
                     PRACTICE_SETS: "sat_math_db_practice_sets_v1",
-                    SET_PROGRESS: "sat_math_db_set_progress_v1"
+                    SET_PROGRESS: "sat_math_db_set_progress_v1",
+                    GCLOUD_TTS_CONFIG: "sat_math_gcloud_tts_config_v1"
                 },
                 audioIdbName: "sat_math_logic_audio_db_v1",
                 defaultTypeId: "algebra",
@@ -795,6 +832,220 @@
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#39;");
         }
+
+        // Safely parse LaTeX math delimiters ($$...$$, \[...\], \(...\), $...$) while protecting currency like "$50 and $20"
+        function splitTextWithLatex(rawText) {
+            const str = String(rawText ?? "");
+            const n = str.length;
+            const segments = [];
+            let textBuf = "";
+            let i = 0;
+
+            const flushText = () => {
+                if (textBuf) {
+                    segments.push({ type: "text", value: textBuf });
+                    textBuf = "";
+                }
+            };
+
+            const findUnescaped = (needle, fromIdx) => {
+                let idx = fromIdx;
+                while (idx < n) {
+                    const pos = str.indexOf(needle, idx);
+                    if (pos < 0) return -1;
+                    let bs = 0;
+                    for (let k = pos - 1; k >= 0 && str[k] === "\\"; k--) bs++;
+                    if (bs % 2 === 0) return pos;
+                    idx = pos + 1;
+                }
+                return -1;
+            };
+
+            while (i < n) {
+                // Escaped dollar sign \$ -> literal $
+                if (str[i] === "\\" && str[i + 1] === "$") {
+                    textBuf += "$";
+                    i += 2;
+                    continue;
+                }
+
+                // Display math: $$...$$
+                if (str[i] === "$" && str[i + 1] === "$") {
+                    const end = findUnescaped("$$", i + 2);
+                    if (end > i + 2) {
+                        const tex = str.slice(i + 2, end).trim();
+                        if (tex) {
+                            flushText();
+                            segments.push({ type: "math", tex, display: true, raw: str.slice(i, end + 2) });
+                            i = end + 2;
+                            continue;
+                        }
+                    }
+                }
+
+                // Display math: \[...\]
+                if (str[i] === "\\" && str[i + 1] === "[") {
+                    const end = findUnescaped("\\]", i + 2);
+                    if (end > i + 2) {
+                        const tex = str.slice(i + 2, end).trim();
+                        if (tex) {
+                            flushText();
+                            segments.push({ type: "math", tex, display: true, raw: str.slice(i, end + 2) });
+                            i = end + 2;
+                            continue;
+                        }
+                    }
+                }
+
+                // Inline math: \(...\)
+                if (str[i] === "\\" && str[i + 1] === "(") {
+                    const end = findUnescaped("\\)", i + 2);
+                    if (end > i + 2) {
+                        const tex = str.slice(i + 2, end).trim();
+                        if (tex) {
+                            flushText();
+                            segments.push({ type: "math", tex, display: false, raw: str.slice(i, end + 2) });
+                            i = end + 2;
+                            continue;
+                        }
+                    }
+                }
+
+                // Inline math: $...$ (single line, currency-safe)
+                if (str[i] === "$" && str[i + 1] !== "$" && i + 1 < n && !/\s/.test(str[i + 1])) {
+                    let j = i + 1;
+                    let matchedEnd = -1;
+                    while (j < n && str[j] !== "\n") {
+                        if (str[j] === "$") {
+                            let bs = 0;
+                            for (let k = j - 1; k >= 0 && str[k] === "\\"; k--) bs++;
+                            if (bs % 2 === 0 && str[j + 1] !== "$") {
+                                const prevChar = str[j - 1];
+                                const nextChar = j + 1 < n ? str[j + 1] : "";
+                                const inner = str.slice(i + 1, j);
+                                const looksLikeCurrencyProse = /^\d[\d,.]*\s+[A-Za-z]{2,}/.test(inner);
+                                if (inner.length > 0 && !/\s/.test(prevChar) && !/\d/.test(nextChar) && !looksLikeCurrencyProse) {
+                                    matchedEnd = j;
+                                    break;
+                                }
+                            }
+                        }
+                        j++;
+                    }
+                    if (matchedEnd > i + 1) {
+                        const tex = str.slice(i + 1, matchedEnd);
+                        flushText();
+                        segments.push({ type: "math", tex, display: false, raw: str.slice(i, matchedEnd + 1) });
+                        i = matchedEnd + 1;
+                        continue;
+                    }
+                }
+
+                textBuf += str[i];
+                i++;
+            }
+
+            flushText();
+            return segments;
+        }
+
+        function escapeInlineHtmlSafe(rawText) {
+            const escaped = String(rawText ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+            return escaped
+                .replace(/&lt;\s*u\s*&gt;/gi, '<u class="sat-underline">')
+                .replace(/&lt;\s*\/\s*u\s*&gt;/gi, "</u>")
+                .replace(/&lt;\s*(\/?(?:i|em|b|strong|sup|sub))\s*&gt;/gi, "<$1>")
+                .replace(/&lt;\s*br\s*\/?\s*&gt;/gi, "<br />");
+        }
+
+        function renderKatexExpression(tex, displayMode = false) {
+            const cleanTex = String(tex ?? "").trim();
+            if (!cleanTex) return "";
+            if (window.katex && typeof window.katex.renderToString === "function") {
+                try {
+                    return window.katex.renderToString(cleanTex, {
+                        displayMode: Boolean(displayMode),
+                        throwOnError: false,
+                        strict: "ignore",
+                        trust: false
+                    });
+                } catch (err) {
+                    console.warn("KaTeX render failed:", cleanTex, err);
+                }
+            }
+            return escapeInlineHtmlSafe(cleanTex);
+        }
+
+        function latexToSpokenEnglish(tex) {
+            return String(tex ?? "")
+                .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, " $1 over $2 ")
+                .replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, " the $1 root of $2 ")
+                .replace(/\\sqrt\{([^{}]+)\}/g, " square root of $1 ")
+                .replace(/\^\{\s*2\s*\}|\^2\b/g, " squared ")
+                .replace(/\^\{\s*3\s*\}|\^3\b/g, " cubed ")
+                .replace(/\^\{([^{}]+)\}/g, " to the power of $1 ")
+                .replace(/\^([a-zA-Z0-9])/g, " to the power of $1 ")
+                .replace(/\\times|\\cdot/g, " times ")
+                .replace(/\\div/g, " divided by ")
+                .replace(/\\pm/g, " plus or minus ")
+                .replace(/\\leq|\\le/g, " less than or equal to ")
+                .replace(/\\geq|\\ge/g, " greater than or equal to ")
+                .replace(/\\neq|\\ne/g, " is not equal to ")
+                .replace(/\\approx/g, " is approximately ")
+                .replace(/\\pi\b/g, " pi ")
+                .replace(/\\theta\b/g, " theta ")
+                .replace(/\\Delta\b/g, " the discriminant ")
+                .replace(/\\triangle\b/g, " triangle ")
+                .replace(/\\angle\b/g, " angle ")
+                .replace(/\\degree|\^\{\\circ\}/g, " degrees ")
+                .replace(/\\left|\\right/g, " ")
+                .replace(/\\[a-zA-Z]+/g, " ")
+                .replace(/[{}]/g, " ");
+        }
+
+        // Safely render whitelisted inline formatting tags (<u>, <i>, <em>, <b>, <strong>, <sup>, <sub>, <br>)
+        // and LaTeX math expressions via KaTeX, while keeping all other characters safely escaped.
+        function formatInlineMarkupSafe(rawText) {
+            const segments = splitTextWithLatex(rawText);
+            return segments
+                .map((seg) => (seg.type === "math"
+                    ? renderKatexExpression(seg.tex, seg.display)
+                    : escapeInlineHtmlSafe(seg.value)))
+                .join("");
+        }
+
+        function appendFormattedText(container, rawText) {
+            if (!container || !rawText) return;
+            const tpl = document.createElement("template");
+            tpl.innerHTML = formatInlineMarkupSafe(rawText);
+            container.appendChild(tpl.content);
+        }
+
+        function setFormattedText(el, rawText) {
+            if (!el) return;
+            el.innerHTML = formatInlineMarkupSafe(rawText);
+        }
+
+        function sortPracticeSets(list) {
+            return [...(list || [])].sort((a, b) => {
+                const hasA = typeof a?.displayOrder === "number" && Number.isFinite(a.displayOrder);
+                const hasB = typeof b?.displayOrder === "number" && Number.isFinite(b.displayOrder);
+                if (hasA && hasB && a.displayOrder !== b.displayOrder) {
+                    return a.displayOrder - b.displayOrder;
+                }
+                if (hasA !== hasB) {
+                    return hasA ? -1 : 1;
+                }
+                return (a?.createdAt || 0) - (b?.createdAt || 0);
+            });
+        }
+
+
 
         function showToast(message, type = "info") {
             const container = document.getElementById("toast-container");
@@ -967,6 +1218,16 @@
             });
         }
 
+        async function idbPutAudio(dbName, record) {
+            const idb = await openAudioIdb(dbName);
+            return new Promise((resolve, reject) => {
+                const tx = idb.transaction(AUDIO_IDB_STORE, "readwrite");
+                tx.objectStore(AUDIO_IDB_STORE).put(record);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
         // ---- Shared Audio Playback & Synced Word-Pop Modal Controller ----
         let ttsState = "idle";
         let activeAudio = null;
@@ -1028,7 +1289,11 @@
         }
 
         function prepareSpeechText(rawText) {
-            return (rawText || "")
+            const latexExpanded = splitTextWithLatex(rawText || "")
+                .map((seg) => (seg.type === "math" ? latexToSpokenEnglish(seg.tex) : seg.value))
+                .join("");
+            return latexExpanded
+                .replace(/<\/?(?:u|i|em|b|strong|sup|sub|br)\s*\/?>/gi, " ")
                 .replace(/Correct Answer:\s*([A-D])(?=\s|$|\.)/gi, "The correct answer is choice $1.")
                 .replace(/Correct Answer:\s*([^\n]+)/gi, "The correct answer is $1.")
                 .replace(/×/g, " times ")
@@ -1051,11 +1316,253 @@
                 .trim();
         }
 
+        const DEFAULT_GCLOUD_TTS_CONFIG = {
+            apiKey: "",
+            modelTier: "Chirp3-HD",
+            voiceName: "en-US-Chirp3-HD-Aoede",
+            speakingRate: 1
+        };
+
+        const sharedCloudTtsConfigs = {};
+        const pendingAudioGenerationPromises = new Map();
+
+        function resolveEffectiveTtsConfig(subjectDef) {
+            const candidates = [
+                sharedCloudTtsConfigs[subjectDef.appId],
+                subjectDef?.lsKeys?.GCLOUD_TTS_CONFIG ? readLS(subjectDef.lsKeys.GCLOUD_TTS_CONFIG, null) : null,
+                ...Object.values(sharedCloudTtsConfigs),
+                readLS("sat_gcloud_tts_config_v1", null),
+                readLS("sat_math_gcloud_tts_config_v1", null)
+            ];
+            for (const c of candidates) {
+                if (c && String(c.apiKey || "").trim()) {
+                    return {
+                        ...DEFAULT_GCLOUD_TTS_CONFIG,
+                        ...c,
+                        apiKey: String(c.apiKey).trim()
+                    };
+                }
+            }
+            return null;
+        }
+
+        async function synthesizeEnglishAudioBase64(rawText, ttsCfg) {
+            const apiKey = String(ttsCfg?.apiKey || "").trim();
+            if (!apiKey) throw new Error("Google Cloud TTS API key is not configured");
+            const englishText = prepareSpeechText(rawText);
+            if (!englishText) throw new Error("Explanation text is empty");
+
+            const voiceName = ttsCfg.voiceName || DEFAULT_GCLOUD_TTS_CONFIG.voiceName;
+            const speakingRate = Number(ttsCfg.speakingRate) || 1;
+            const isChirp3 = /Chirp3-HD/i.test(voiceName);
+
+            const body = {
+                input: { text: englishText },
+                voice: {
+                    languageCode: "en-US",
+                    name: voiceName
+                },
+                audioConfig: {
+                    audioEncoding: "MP3",
+                    ...(isChirp3 ? {} : { speakingRate })
+                }
+            };
+
+            const res = await fetch(
+                `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(apiKey)}`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(body)
+                }
+            );
+            const data = await res.json();
+            if (!res.ok || !data.audioContent) {
+                throw new Error(data?.error?.message || `TTS HTTP ${res.status}`);
+            }
+            return {
+                audioBase64: data.audioContent,
+                mimeType: "audio/mpeg",
+                voiceName,
+                englishText
+            };
+        }
+
+        function cacheAudioRecordAndReturn(subjectDef, questionId, record, fallbackRawText) {
+            const cacheKey = `${subjectDef.appId}::${questionId}`;
+            const bytes = base64ToUint8Array(record.audioBase64);
+            const blob = new Blob([bytes], { type: record.mimeType || "audio/mpeg" });
+            const url = URL.createObjectURL(blob);
+            const result = {
+                url,
+                englishText: record.englishText || prepareSpeechText(fallbackRawText)
+            };
+            audioBlobUrlCache.set(cacheKey, result);
+            return result;
+        }
+
+        function waitForCloudAudioDoc(subjectDef, questionId, timeoutMs = 15000) {
+            if (!useCloudDb || !currentUser || !questionId) return Promise.resolve(null);
+            return new Promise((resolve) => {
+                let settled = false;
+                let unsub = null;
+                const finish = (val) => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    if (typeof unsub === "function") {
+                        try { unsub(); } catch {}
+                    }
+                    resolve(val);
+                };
+                const timer = setTimeout(() => finish(null), timeoutMs);
+                const audioDocRef = doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_question_audio", questionId);
+                unsub = onSnapshot(audioDocRef, (snap) => {
+                    if (snap.exists() && snap.data()?.audioBase64) {
+                        finish(snap.data());
+                    }
+                }, () => finish(null));
+            });
+        }
+
+        function ensureAndGenerateQuestionAudio(subjectDef, question, controllerInstance = null) {
+            const qId = question?.id || "";
+            const rawText = String(question?.explanation || "").trim();
+            if (!qId || !rawText) return Promise.resolve(null);
+
+            const cacheKey = `${subjectDef.appId}::${qId}`;
+            if (audioBlobUrlCache.has(cacheKey)) {
+                return Promise.resolve(audioBlobUrlCache.get(cacheKey));
+            }
+            if (pendingAudioGenerationPromises.has(cacheKey)) {
+                return pendingAudioGenerationPromises.get(cacheKey);
+            }
+
+            const taskPromise = (async () => {
+                try {
+                    // 1. 先检查云端与本地数据库是否已存在解析语音，避免重复消耗 TTS 额度
+                    let existing = null;
+                    if (useCloudDb && currentUser) {
+                        try {
+                            const snap = await getDoc(doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_question_audio", qId));
+                            if (snap.exists() && snap.data()?.audioBase64) {
+                                existing = snap.data();
+                            }
+                        } catch (err) {
+                            console.warn(`[${subjectDef.key}] Pre-check cloud audio failed:`, err);
+                        }
+                    }
+                    if (!existing) {
+                        try {
+                            const localRec = await idbGetAudio(subjectDef.audioIdbName, qId);
+                            if (localRec && localRec.audioBase64) {
+                                existing = localRec;
+                                // 本地已有但云端缺失时，顺便补写至云端数据库
+                                if (useCloudDb && currentUser) {
+                                    try {
+                                        await setDoc(doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_question_audio", qId), localRec);
+                                        await setDoc(doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_questions", qId), { hasAudio: true }, { merge: true });
+                                    } catch {}
+                                }
+                            }
+                        } catch {}
+                    }
+                    if (existing && existing.audioBase64) {
+                        try { await idbPutAudio(subjectDef.audioIdbName, existing); } catch {}
+                        return cacheAudioRecordAndReturn(subjectDef, qId, existing, rawText);
+                    }
+
+                    // 2. 数据库暂无语音 -> 立即调用 Google Cloud TTS 合成并存入数据库
+                    const ttsCfg = resolveEffectiveTtsConfig(subjectDef);
+                    if (ttsCfg && ttsCfg.apiKey) {
+                        try {
+                            const synth = await synthesizeEnglishAudioBase64(rawText, ttsCfg);
+                            const record = {
+                                questionId: qId,
+                                audioBase64: synth.audioBase64,
+                                mimeType: synth.mimeType,
+                                voiceName: synth.voiceName,
+                                englishText: synth.englishText,
+                                source: "auto_first_wrong",
+                                updatedAt: Date.now()
+                            };
+
+                            try {
+                                await idbPutAudio(subjectDef.audioIdbName, record);
+                            } catch (err) {
+                                console.warn(`[${subjectDef.key}] IDB audio save failed:`, err);
+                            }
+
+                            if (useCloudDb && currentUser) {
+                                await setDoc(
+                                    doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_question_audio", qId),
+                                    record
+                                );
+                                await setDoc(
+                                    doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_questions", qId),
+                                    { hasAudio: true },
+                                    { merge: true }
+                                );
+                            } else if (controllerInstance) {
+                                const idx = controllerInstance.state.questions.findIndex((item) => item.id === qId);
+                                if (idx >= 0) {
+                                    controllerInstance.state.questions[idx].hasAudio = true;
+                                    writeLS(subjectDef.lsKeys.QUESTIONS, controllerInstance.state.questions);
+                                }
+                            }
+
+                            return cacheAudioRecordAndReturn(subjectDef, qId, record, rawText);
+                        } catch (err) {
+                            console.warn(`[${subjectDef.key}] Direct frontend TTS generation failed, trying backend task fallback:`, err);
+                        }
+                    }
+
+                    // 3. 若前台暂无 TTS 密钥或直连失败，向云端任务队列派发请求由后台接力生成
+                    if (useCloudDb && currentUser) {
+                        try {
+                            await setDoc(
+                                doc(db, "artifacts", subjectDef.appId, "public", "data", "audio_generation_tasks", qId),
+                                {
+                                    questionId: qId,
+                                    questionTitle: question.title || "",
+                                    status: "pending",
+                                    trigger: "student_first_wrong",
+                                    requestedAt: Date.now()
+                                }
+                            );
+                            const cloudRecord = await waitForCloudAudioDoc(subjectDef, qId, 15000);
+                            if (cloudRecord && cloudRecord.audioBase64) {
+                                try { await idbPutAudio(subjectDef.audioIdbName, cloudRecord); } catch {}
+                                return cacheAudioRecordAndReturn(subjectDef, qId, cloudRecord, rawText);
+                            }
+                        } catch (err) {
+                            console.warn(`[${subjectDef.key}] Backend audio task dispatch failed:`, err);
+                        }
+                    }
+
+                    return null;
+                } finally {
+                    pendingAudioGenerationPromises.delete(cacheKey);
+                }
+            })();
+
+            pendingAudioGenerationPromises.set(cacheKey, taskPromise);
+            return taskPromise;
+        }
+
         async function resolveSubjectExplanationAudio(subjectDef, question, rawText) {
             const qId = question?.id || "";
             const cacheKey = `${subjectDef.appId}::${qId}`;
             if (qId && audioBlobUrlCache.has(cacheKey)) {
                 return audioBlobUrlCache.get(cacheKey);
+            }
+
+            // 若首次答错触发的解析语音仍在后台生成中，直接等待其生成完毕再播放
+            if (qId && pendingAudioGenerationPromises.has(cacheKey)) {
+                try {
+                    const generated = await pendingAudioGenerationPromises.get(cacheKey);
+                    if (generated && generated.url) return generated;
+                } catch {}
             }
 
             if (qId) {
@@ -1074,15 +1581,7 @@
                     } catch {}
                 }
                 if (stored && stored.audioBase64) {
-                    const bytes = base64ToUint8Array(stored.audioBase64);
-                    const blob = new Blob([bytes], { type: stored.mimeType || "audio/mpeg" });
-                    const url = URL.createObjectURL(blob);
-                    const result = {
-                        url,
-                        englishText: stored.englishText || prepareSpeechText(rawText)
-                    };
-                    audioBlobUrlCache.set(cacheKey, result);
-                    return result;
+                    return cacheAudioRecordAndReturn(subjectDef, qId, stored, rawText);
                 }
             }
 
@@ -1181,25 +1680,49 @@
         }
 
         function tokenizeWithWeights(text) {
-            const parts = text.match(/(\n|[ \t]+|[^\s]+)/g) || [];
+            const segments = splitTextWithLatex(text || "");
             let totalWeight = 0;
             let charOffset = 0;
-            const tokens = parts.map((part) => {
-                const startChar = charOffset;
-                const startWeight = totalWeight;
-                charOffset += part.length;
-                let weight = 0;
-                if (part === "\n") weight = 2.5;
-                else if (/^\s+$/.test(part)) weight = 0.25;
-                else if (/^[•▪◦\-–—]+$/.test(part)) weight = 0;
-                else {
-                    weight = Math.max(1.8, part.length * 0.85);
-                    if (/[.!?]$/.test(part)) weight += 4.5;
-                    else if (/[,;:]$/.test(part)) weight += 2;
+            const tokens = [];
+
+            segments.forEach((seg) => {
+                if (seg.type === "math") {
+                    const startChar = charOffset;
+                    const startWeight = totalWeight;
+                    charOffset += seg.raw.length;
+                    const spokenLen = latexToSpokenEnglish(seg.tex).trim().length;
+                    const weight = Math.max(3.5, spokenLen * 0.75);
+                    totalWeight += weight;
+                    tokens.push({
+                        isMath: true,
+                        tex: seg.tex,
+                        display: seg.display,
+                        text: seg.raw,
+                        startChar,
+                        startWeight,
+                        cumWeight: totalWeight
+                    });
+                } else {
+                    const parts = seg.value.match(/(\n|[ \t]+|[^\s]+)/g) || [];
+                    parts.forEach((part) => {
+                        const startChar = charOffset;
+                        const startWeight = totalWeight;
+                        charOffset += part.length;
+                        let weight = 0;
+                        if (part === "\n") weight = 2.5;
+                        else if (/^\s+$/.test(part)) weight = 0.25;
+                        else if (/^[•▪◦\-–—]+$/.test(part)) weight = 0;
+                        else {
+                            weight = Math.max(1.8, part.length * 0.85);
+                            if (/[.!?]$/.test(part)) weight += 4.5;
+                            else if (/[,;:]$/.test(part)) weight += 2;
+                        }
+                        totalWeight += weight;
+                        tokens.push({ isMath: false, text: part, startChar, startWeight, cumWeight: totalWeight });
+                    });
                 }
-                totalWeight += weight;
-                return { text: part, startChar, startWeight, cumWeight: totalWeight };
             });
+
             return { tokens, totalWeight: Math.max(totalWeight, 1) };
         }
 
@@ -1225,7 +1748,13 @@
             answerBadge.textContent = `Correct Answer: ${correctDisplay}`;
             contentEl.innerHTML = "";
             progressBar.style.width = "0%";
-            setPopupStatus("loading", "Loading English voice explanation...");
+            const popupAudioKey = `${subjectDef.appId}::${question?.id || ""}`;
+            setPopupStatus(
+                "loading",
+                pendingAudioGenerationPromises.has(popupAudioKey)
+                    ? "Generating & loading English voice explanation..."
+                    : "Loading English voice explanation..."
+            );
             modal.classList.remove("hidden");
 
             let { tokens, totalWeight } = tokenizeWithWeights(displayText);
@@ -1245,13 +1774,20 @@
                 if (clamped <= revealedCount) return;
                 const frag = document.createDocumentFragment();
                 for (let i = revealedCount; i < clamped; i++) {
-                    const t = tokens[i].text;
-                    if (t === "\n") frag.appendChild(document.createTextNode("\n"));
-                    else if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
-                    else {
+                    const tok = tokens[i];
+                    if (tok.isMath) {
+                        const el = document.createElement(tok.display ? "div" : "span");
+                        el.className = tok.display ? "word-pop block my-1" : "word-pop";
+                        el.innerHTML = renderKatexExpression(tok.tex, tok.display);
+                        frag.appendChild(el);
+                    } else if (tok.text === "\n") {
+                        frag.appendChild(document.createTextNode("\n"));
+                    } else if (/^\s+$/.test(tok.text)) {
+                        frag.appendChild(document.createTextNode(tok.text));
+                    } else {
                         const span = document.createElement("span");
                         span.className = "word-pop";
-                        span.textContent = t;
+                        span.textContent = tok.text;
                         frag.appendChild(span);
                     }
                 }
@@ -1534,6 +2070,9 @@
             getConfigDoc() {
                 return doc(db, "artifacts", this.def.appId, "public", "data", "tutor_settings", "strategy_config");
             }
+            getTtsConfigDoc() {
+                return doc(db, "artifacts", this.def.appId, "public", "data", "tutor_settings", "tts_config");
+            }
 
             normalizeQuestion(raw) {
                 const match = raw?.passage ? this.seedByPassage.get(raw.passage.slice(0, 60)) : null;
@@ -1659,8 +2198,7 @@
                 onSnapshot(this.getPracticeSetsCol(), (snap) => {
                     const list = [];
                     snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    this.state.practiceSets = list;
+                    this.state.practiceSets = sortPracticeSets(list);
                     setsReady = true;
                     this.renderStats();
                     if (initialRendered) {
@@ -1706,6 +2244,29 @@
                         this.updateActiveSetBarUI();
                     }
                 }, (err) => console.warn(`[${this.def.key}] Attempts snapshot error:`, err));
+
+                // 实时同步后台保存的 Google Cloud TTS 配置，便于学生首错时直接自动生成并存入数据库
+                onSnapshot(this.getTtsConfigDoc(), (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data() || {};
+                        const cleanKey = String(data.apiKey || "").trim();
+                        if (cleanKey) {
+                            const merged = {
+                                ...DEFAULT_GCLOUD_TTS_CONFIG,
+                                ...data,
+                                apiKey: cleanKey
+                            };
+                            sharedCloudTtsConfigs[this.def.appId] = merged;
+                            if (this.def.lsKeys?.GCLOUD_TTS_CONFIG) {
+                                writeLS(this.def.lsKeys.GCLOUD_TTS_CONFIG, merged);
+                            }
+                        } else {
+                            delete sharedCloudTtsConfigs[this.def.appId];
+                        }
+                    } else {
+                        delete sharedCloudTtsConfigs[this.def.appId];
+                    }
+                }, (err) => console.warn(`[${this.def.key}] TTS config snapshot error:`, err));
             }
 
             loadFromLocalDb() {
@@ -1741,7 +2302,7 @@
 
                 const storedSets = readLS(keys.PRACTICE_SETS, []);
                 this.state.practiceSets = Array.isArray(storedSets)
-                    ? storedSets.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                    ? sortPracticeSets(storedSets)
                     : [];
 
                 const storedProgress = readLS(keys.SET_PROGRESS, {});
@@ -1921,7 +2482,7 @@
                 listEl.innerHTML = "";
                 const th = this.def.theme;
 
-                openSets.forEach((setObj) => {
+                openSets.forEach((setObj, orderIdx) => {
                     const summary = this.getSetProgressSummary(setObj);
                     const pct = summary.totalCount > 0 ? Math.round((summary.completedCount / summary.totalCount) * 100) : 0;
                     const createdStr = setObj.createdAt
@@ -1943,6 +2504,7 @@
                     card.innerHTML = `
                         <div class="min-w-0 flex-1 space-y-1.5">
                             <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] font-bold ${th.lobbyBadge} border">#${orderIdx + 1}</span>
                                 <span class="px-2 py-0.5 rounded-lg font-mono text-[11px] font-bold bg-slate-900 text-white">${escapeHtml(setObj.serialNumber || "")}</span>
                                 <h4 class="text-sm font-bold text-slate-900 truncate set-title"></h4>
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -2193,7 +2755,7 @@
                 diffBadge.className = `q-difficulty-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${diffMeta.color}`;
 
                 this.q(".q-title").textContent = q.title || "";
-                this.q(".q-stem").textContent = q.question || "";
+                setFormattedText(this.q(".q-stem"), q.question || "");
 
                 // Render Passage + Inline/Unreferenced Figures
                 const passageEl = this.q(".q-passage");
@@ -2240,7 +2802,7 @@
 
                 while ((match = tokenRegex.exec(rawPassage)) !== null) {
                     if (match.index > lastIdx) {
-                        passageEl.appendChild(document.createTextNode(rawPassage.slice(lastIdx, match.index)));
+                        appendFormattedText(passageEl, rawPassage.slice(lastIdx, match.index));
                     }
                     const key = String(match[1] || "1").trim();
                     const src = imageMap[key] || (key === "1" ? legacyImg : "");
@@ -2251,7 +2813,7 @@
                     lastIdx = tokenRegex.lastIndex;
                 }
                 if (lastIdx < rawPassage.length) {
-                    passageEl.appendChild(document.createTextNode(rawPassage.slice(lastIdx)));
+                    appendFormattedText(passageEl, rawPassage.slice(lastIdx));
                 }
 
                 const unreferencedImgs = Object.entries(imageMap).filter(([k]) => !usedKeys.has(k));
@@ -2272,7 +2834,7 @@
                 const hintBox = this.q(".hint-box");
                 const hintBtn = this.q(".btn-toggle-hint");
                 hintBox.classList.add("hidden");
-                this.q(".hint-text").textContent = q.hint || "Re-read the problem carefully and check each condition.";
+                setFormattedText(this.q(".hint-text"), q.hint || "Re-read the problem carefully and check each condition.");
                 hintBtn.textContent = "💡 Show Tutor Hint";
                 hintBtn.classList.toggle("hidden", this.state.config.allowHints === false);
 
@@ -2379,7 +2941,7 @@
                         <span class="text-xs sm:text-sm leading-relaxed flex-1 opt-label"></span>
                         ${statusTag}
                     `;
-                    btn.querySelector(".opt-label").textContent = optText;
+                    setFormattedText(btn.querySelector(".opt-label"), optText);
 
                     if (!this.state.isAnswered && !isEliminated) {
                         btn.addEventListener("click", () => {
@@ -2390,6 +2952,14 @@
                     }
 
                     container.appendChild(btn);
+                });
+            }
+
+            // ---- Auto-Generate Explanation Audio & Store to DB on 1st Wrong Attempt ----
+            triggerFirstWrongAudioGeneration(question) {
+                if (!question || !question.id || !String(question.explanation || "").trim()) return;
+                ensureAndGenerateQuestionAudio(this.def, question, this).catch((err) => {
+                    console.warn(`[${this.def.key}] Auto audio generation on 1st wrong attempt failed:`, err);
                 });
             }
 
@@ -2415,9 +2985,10 @@
                     this.state.attemptChoices.push(this.state.selectedOptionIndex);
                 }
 
-                // 1st wrong try -> give 2nd chance & persist progress
+                // 1st wrong try -> immediately trigger explanation audio generation & DB storage, give 2nd chance
                 if (!isCorrect && this.state.attemptNumber === 1) {
                     this.state.attemptNumber = 2;
+                    this.triggerFirstWrongAudioGeneration(q);
                     const submitBtn = this.q(".btn-submit-answer");
                     submitBtn.disabled = true;
                     submitBtn.textContent = "Submit Second Try";
@@ -2486,7 +3057,7 @@
                 const expBox = this.q(".explanation-box");
                 const resultHeader = this.q(".result-header");
                 expBox.classList.remove("hidden");
-                this.q(".explanation-text").textContent = q.explanation || "No explanation provided.";
+                setFormattedText(this.q(".explanation-text"), q.explanation || "No explanation provided.");
 
                 if (solvedOnFirstTry) {
                     resultHeader.className = "result-header flex items-center gap-2 font-bold text-sm text-emerald-700";
