@@ -159,27 +159,6 @@
             </div>
         </div>
 
-        <!-- Compact 4-Metric Summary Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs">
-                <div class="text-[11px] font-medium text-slate-500">Strategy</div>
-                <div class="stat-strategy mt-1 text-xs sm:text-sm font-bold text-indigo-700 truncate">Adaptive Difficulty</div>
-                <div class="stat-strategy-sub text-[10px] text-slate-400 mt-0.5 truncate">Adjusts by streak</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs">
-                <div class="text-[11px] font-medium text-slate-500">Completed</div>
-                <div class="stat-total mt-1 text-xl font-bold text-slate-900">0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs">
-                <div class="text-[11px] font-medium text-slate-500">Accuracy</div>
-                <div class="stat-accuracy mt-1 text-xl font-bold text-emerald-600">--%</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs">
-                <div class="text-[11px] font-medium text-slate-500">Streak</div>
-                <div class="stat-streak mt-1 text-xl font-bold text-amber-600">0</div>
-            </div>
-        </div>
-
         <!-- Virtual Tutor Guidance Banner -->
         <div class="tutor-banner rounded-2xl p-4 text-white shadow-sm flex items-start gap-3">
             <div class="tutor-avatar w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-lg flex-shrink-0">
@@ -190,6 +169,243 @@
                 <p class="teacher-message text-xs sm:text-sm leading-relaxed text-white/95">
                     Welcome! Loading your open practice sets...
                 </p>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- UNIFIED MOCK EXAM HALL (STRICT TIMED, FREE NAV, NO HINT/FEEDBACK) -->
+        <!-- =============================================================== -->
+        <div class="mock-exam-hall-card hidden space-y-3.5 fade-in">
+            <!-- Exam Header & Countdown -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950">🏆 Mock Exam</span>
+                        <span class="mh-module-badge px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/15 text-white">Module 1</span>
+                        <span class="mh-code-badge px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-amber-400 text-slate-900">--</span>
+                        <h3 class="mh-exam-name text-sm font-bold truncate"></h3>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <span class="mh-timer-badge px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold bg-amber-400 text-slate-900">⏱️ 00:00</span>
+                        <button type="button" class="btn-mh-cancel px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-100 bg-rose-600/80 hover:bg-rose-600 border border-rose-400/50 cursor-pointer">
+                            ✖ Cancel Mock
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+                    <span class="mh-answered-progress">Answered 0 / 0 (Navigate &amp; edit freely before submit; no save &amp; exit)</span>
+                    <span>Auto-submits when timer hits 00:00</span>
+                </div>
+                <!-- Question Number Navigator Strip -->
+                <div class="mh-nav-strip flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+
+            <!-- Mock Question Body (No Hint, No Explanation, No Immediate Feedback) -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="mh-q-index-badge px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-slate-900 text-white">Question 1 / 1</span>
+                        <span class="mh-q-ans-type-badge hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold border"></span>
+                    </div>
+                    <span class="mh-q-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">Unanswered</span>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-3.5">
+                    <div class="mh-image-container hidden flex flex-col items-center gap-3"></div>
+                    <div class="mh-passage text-sm sm:text-[15px] text-slate-800 leading-relaxed whitespace-pre-line"></div>
+                </div>
+
+                <p class="mh-stem text-sm sm:text-[15px] font-semibold text-slate-900 leading-snug"></p>
+
+                <!-- Mock MCQ Options -->
+                <div class="mh-options-container space-y-2"></div>
+
+                <!-- Mock Fill-in Input -->
+                <div class="mh-fillin-container hidden rounded-xl bg-teal-50/55 border border-teal-200/90 p-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-teal-800">✍️ Student-Produced Response (Fill-in)</span>
+                        <span class="text-[11px] text-teal-700/80">Enter integer, decimal, or fraction (e.g., 18, 1.2, 6/5)</span>
+                    </div>
+                    <input
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Type your answer here..."
+                        class="mh-fillin-input w-full bg-white border-2 border-teal-300 rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-mono font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                </div>
+
+                <!-- Bottom Controls: Prev / Next / Submit -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+                    <button type="button" class="btn-mh-prev px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 cursor-pointer">
+                        ← Previous
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" class="btn-mh-next px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 disabled:opacity-40 cursor-pointer">
+                            Next →
+                        </button>
+                        <button type="button" class="btn-mh-submit px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs cursor-pointer">
+                            ✅ Submit Mock
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- UNIFIED SET & MOCK RESULT SUMMARY (FULL Q LIST + AUDIO POPUP)   -->
+        <!-- =============================================================== -->
+        <div class="mock-exam-result-card hidden bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4 fade-in">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="mr-type-badge px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950">🏆 Mock Result</span>
+                        <span class="mr-module-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-violet-800">Module 1</span>
+                        <span class="mr-code-badge px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-slate-900 text-white">--</span>
+                        <h3 class="mr-exam-name text-sm sm:text-base font-bold text-slate-900"></h3>
+                    </div>
+                    <p class="mr-meta-summary text-xs text-slate-500"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="mr-correct-badge px-3 py-1 rounded-xl font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ Correct 0</span>
+                    <span class="mr-wrong-badge px-3 py-1 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-200">❌ Missed 0</span>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="mr-next-actions-box rounded-2xl bg-indigo-50/70 border border-indigo-200/90 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-indigo-950">
+                    <strong class="mr-action-title">✅ Mock Exam Submitted</strong> — Click <strong>📝 Review Question</strong> on any item below to view the completed question, your selected answer, and listen to its explanation.
+                </div>
+                <button type="button" class="btn-mr-back px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer flex-shrink-0">
+                    ← Back to Practice Sets
+                </button>
+            </div>
+
+            <!-- Full Question Correct/Wrong List with per-question Explanation & Voice -->
+            <div class="space-y-2">
+                <div class="mr-list-heading text-xs font-bold text-slate-700">📋 Full Question-by-Question Review (No Score)</div>
+                <div class="mr-questions-list space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUMMARY COMPLETED QUESTION REVIEW (READ-ONLY + EXPLAIN & AUDIO) -->
+        <!-- =============================================================== -->
+        <div class="summary-review-question-card hidden space-y-3.5 fade-in">
+            <!-- Top Review Navigation Bar -->
+            <div class="bg-white rounded-2xl border border-indigo-200/90 p-3.5 sm:p-4 shadow-xs space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <button type="button" class="btn-sr-back-summary px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 cursor-pointer flex-shrink-0">
+                            ← Back to Summary
+                        </button>
+                        <span class="sr-q-order-badge px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-slate-900 text-white flex-shrink-0">Q1 / 1</span>
+                        <span class="sr-set-label text-xs font-semibold text-slate-600 truncate"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0 ml-auto">
+                        <button type="button" class="btn-sr-prev px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                            ← Prev
+                        </button>
+                        <button type="button" class="btn-sr-next px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                            Next →
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="sr-prev-status-badge px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-600">Completed</span>
+                        <span class="sr-prev-answer-info text-slate-600"></span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-500 border border-slate-200">🔒 Completed · Read-only</span>
+                </div>
+            </div>
+
+            <!-- Read-Only Completed Question Card (Matches Post-Submission View) -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
+                <!-- Metadata Badges -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="sr-group-badge hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-white"></span>
+                        <span class="sr-answer-type-badge hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold border"></span>
+                        <span class="sr-type-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold border"></span>
+                        <span class="sr-category-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700"></span>
+                        <span class="sr-difficulty-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold"></span>
+                    </div>
+                    <h4 class="sr-title text-xs font-semibold text-slate-500"></h4>
+                </div>
+
+                <!-- Passage & Images -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-3.5">
+                    <div class="sr-image-container hidden flex flex-col items-center gap-3"></div>
+                    <div class="sr-passage text-sm sm:text-[15px] text-slate-800 leading-relaxed whitespace-pre-line"></div>
+                </div>
+
+                <!-- Question Stem -->
+                <p class="sr-stem text-sm sm:text-[15px] font-semibold text-slate-900 leading-snug"></p>
+
+                <!-- Locked MCQ Options (Displays Previous Choice(s) & Correct Answer) -->
+                <div class="sr-options-container space-y-2"></div>
+
+                <!-- Locked Fill-in Display (Math SPR, Read-Only) -->
+                <div class="sr-fillin-container hidden rounded-xl bg-teal-50/55 border border-teal-200/90 p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-teal-800">✍️ Student-Produced Response (Fill-in)</span>
+                        <span class="text-[11px] text-slate-500">🔒 Submitted answer (read-only)</span>
+                    </div>
+                    <div class="sr-fillin-prev-tries hidden flex flex-wrap items-center gap-1.5 text-xs"></div>
+                    <input
+                        type="text"
+                        disabled
+                        readonly
+                        class="sr-fillin-input w-full bg-slate-100 border-2 border-slate-300 rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-mono font-bold text-slate-700 cursor-not-allowed"
+                    />
+                    <div class="sr-fillin-result-note hidden text-xs font-semibold rounded-lg px-3 py-2 border"></div>
+                </div>
+
+                <!-- Tutor Hint Box (Toggleable) -->
+                <div class="sr-hint-box hidden rounded-xl bg-amber-50/80 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-900 leading-relaxed fade-in">
+                    <div class="font-bold text-amber-800 mb-1">💡 Tutor Hint</div>
+                    <p class="sr-hint-text"></p>
+                </div>
+
+                <!-- Action Buttons Bar (Hint, Toggle Explanation, Synced Audio Popup) -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button
+                        type="button"
+                        class="btn-sr-toggle-hint px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 transition-colors cursor-pointer"
+                    >
+                        💡 Show Tutor Hint
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2 ml-auto">
+                        <button
+                            type="button"
+                            class="btn-sr-toggle-explanation px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
+                        >
+                            🙈 Hide Explanation
+                        </button>
+                        <button
+                            type="button"
+                            class="btn-sr-audio-popup px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer"
+                        >
+                            🔊 Listen &amp; Explain
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inline Official Explanation Box (Shown by default, with Read Aloud) -->
+                <div class="sr-explanation-box hidden rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="sr-result-header flex items-center gap-2 font-bold text-sm"></div>
+                        <button
+                            type="button"
+                            class="btn-sr-speak-inline inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 shadow-xs transition-colors cursor-pointer"
+                        >
+                            🔊 Read Aloud
+                        </button>
+                    </div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 pt-1">Official Explanation</div>
+                    <div class="sr-explanation-text text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+                </div>
             </div>
         </div>
 
@@ -207,12 +423,13 @@
             <div class="open-sets-list space-y-2.5"></div>
         </div>
 
-        <!-- Active Set Progress Bar & Save/Exit Header -->
+        <!-- Active Set Progress Bar & Save/Exit or Timed Cancel Header -->
         <div class="active-set-bar hidden bg-white rounded-2xl border p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 fade-in">
             <div class="min-w-0 flex-1 space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="active-set-serial px-2 py-0.5 rounded-lg font-mono text-xs font-bold text-white"></span>
                     <h3 class="active-set-name text-sm font-bold text-slate-900 truncate"></h3>
+                    <span class="active-set-timer-badge hidden px-2.5 py-0.5 rounded-full font-mono text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">⏱️ --:--</span>
                     <span class="active-set-progress-text text-xs font-semibold">0 / 0 completed</span>
                     <span class="active-set-accuracy-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">Accuracy: --%</span>
                 </div>
@@ -220,12 +437,20 @@
                     <div class="active-set-progress-bar h-full rounded-full transition-all duration-300" style="width: 0%"></div>
                 </div>
             </div>
-            <button
-                type="button"
-                class="btn-save-exit-set px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer flex-shrink-0"
-            >
-                💾 Save &amp; Back
-            </button>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button
+                    type="button"
+                    class="btn-save-exit-set px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer flex-shrink-0"
+                >
+                    💾 Save &amp; Back
+                </button>
+                <button
+                    type="button"
+                    class="btn-cancel-set hidden px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer flex-shrink-0"
+                >
+                    ✖ Cancel Set
+                </button>
+            </div>
         </div>
 
         <!-- Active Question Card -->
@@ -330,36 +555,16 @@
             <div class="daily-complete-summary inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"></div>
         </div>
 
-        <!-- Subject Analytics & History Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Practice Set Accuracy Summary -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-900">Practice Set Accuracy</h3>
-                    <span class="set-accuracy-count text-[11px] font-semibold text-slate-400">0 sets</span>
+        <!-- Completed Practice Sets History (Click any set to view full summary) -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900">📋 Completed Practice Sets</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Click any completed set below to review its full question-by-question summary and audio explanations.</p>
                 </div>
-                <div class="set-accuracy-list space-y-2.5 max-h-[240px] overflow-y-auto pr-1"></div>
+                <span class="set-accuracy-count px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">0 completed</span>
             </div>
-
-            <!-- Mastery by Question Type -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-900">Mastery by Domain</h3>
-                    <button
-                        type="button"
-                        class="btn-reset-progress text-[11px] font-medium text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
-                    >
-                        Reset Progress
-                    </button>
-                </div>
-                <div class="type-mastery-list space-y-2.5"></div>
-            </div>
-        </div>
-
-        <!-- Recent Attempts -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-3">
-            <h3 class="text-xs sm:text-sm font-bold text-slate-900">Recent Attempts</h3>
-            <div class="recent-history-list space-y-2 max-h-[240px] overflow-y-auto pr-1"></div>
+            <div class="set-accuracy-list space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
     </template>
 
@@ -404,6 +609,13 @@
                     <div id="popup-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-150" style="width: 0%"></div>
                 </div>
                 <div class="flex items-center gap-2.5 ml-auto flex-shrink-0">
+                    <button
+                        id="btn-pause-resume-popup"
+                        type="button"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
+                    >
+                        ⏸️ Pause
+                    </button>
                     <button
                         id="btn-replay-explanation-popup"
                         type="button"
@@ -471,7 +683,8 @@
             deleteDoc,
             onSnapshot,
             getDocs,
-            getDoc
+            getDoc,
+            writeBatch
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =====================================================================
@@ -731,6 +944,10 @@
                     CONFIG: "sat_db_config_v1",
                     PRACTICE_SETS: "sat_db_practice_sets_v1",
                     SET_PROGRESS: "sat_db_set_progress_v1",
+                    SET_CANCELLATIONS: "sat_db_set_cancellations_v1",
+                    MOCK_EXAMS: "sat_db_mock_exams_v1",
+                    MOCK_QUESTIONS: "sat_db_mock_questions_v1",
+                    MOCK_RESULTS: "sat_db_mock_results_v1",
                     GCLOUD_TTS_CONFIG: "sat_gcloud_tts_config_v1"
                 },
                 audioIdbName: "sat_logic_audio_db_v1",
@@ -772,6 +989,10 @@
                     CONFIG: "sat_math_db_config_v1",
                     PRACTICE_SETS: "sat_math_db_practice_sets_v1",
                     SET_PROGRESS: "sat_math_db_set_progress_v1",
+                    SET_CANCELLATIONS: "sat_math_db_set_cancellations_v1",
+                    MOCK_EXAMS: "sat_math_db_mock_exams_v1",
+                    MOCK_QUESTIONS: "sat_math_db_mock_questions_v1",
+                    MOCK_RESULTS: "sat_math_db_mock_results_v1",
                     GCLOUD_TTS_CONFIG: "sat_math_gcloud_tts_config_v1"
                 },
                 audioIdbName: "sat_math_logic_audio_db_v1",
@@ -1066,7 +1287,25 @@
             }, 3200);
         }
 
-        function openConfirmModal(title, message, onConfirm) {
+        function normalizeTimeLimitMinutes(rawVal) {
+            if (rawVal === null || rawVal === undefined || rawVal === "") return null;
+            const n = parseInt(String(rawVal).trim(), 10);
+            if (!Number.isFinite(n) || n <= 0) return null;
+            return Math.min(600, n);
+        }
+
+        function formatCountdownClock(totalSeconds) {
+            const clamped = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+            const hrs = Math.floor(clamped / 3600);
+            const mins = Math.floor((clamped % 3600) / 60);
+            const secs = clamped % 60;
+            if (hrs > 0) {
+                return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+            }
+            return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+
+        function openConfirmModal(title, message, onConfirm, options = {}) {
             const modal = document.getElementById("confirm-modal");
             document.getElementById("confirm-title").textContent = title;
             document.getElementById("confirm-message").textContent = message;
@@ -1074,6 +1313,10 @@
 
             const okBtn = document.getElementById("confirm-ok-btn");
             const cancelBtn = document.getElementById("confirm-cancel-btn");
+            okBtn.textContent = options.okText || "Confirm";
+            okBtn.className = options.okClass || "px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer";
+            cancelBtn.textContent = options.cancelText || "Cancel";
+
             const cleanup = () => {
                 modal.classList.add("hidden");
                 okBtn.onclick = null;
@@ -1401,7 +1644,7 @@
             return result;
         }
 
-        function waitForCloudAudioDoc(subjectDef, questionId, timeoutMs = 15000) {
+        function waitForCloudAudioDoc(subjectDef, questionId, timeoutMs = 15000, isMock = false) {
             if (!useCloudDb || !currentUser || !questionId) return Promise.resolve(null);
             return new Promise((resolve) => {
                 let settled = false;
@@ -1416,7 +1659,8 @@
                     resolve(val);
                 };
                 const timer = setTimeout(() => finish(null), timeoutMs);
-                const audioDocRef = doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_question_audio", questionId);
+                const audioCol = isMock ? "mock_audio" : "sat_question_audio";
+                const audioDocRef = doc(db, "artifacts", subjectDef.appId, "public", "data", audioCol, questionId);
                 unsub = onSnapshot(audioDocRef, (snap) => {
                     if (snap.exists() && snap.data()?.audioBase64) {
                         finish(snap.data());
@@ -1552,24 +1796,30 @@
 
         async function resolveSubjectExplanationAudio(subjectDef, question, rawText) {
             const qId = question?.id || "";
-            const cacheKey = `${subjectDef.appId}::${qId}`;
+            const isMock = Boolean(question?._isMockQuestion);
+            const cacheKey = `${subjectDef.appId}::${isMock ? "mock::" : ""}${qId}`;
             if (qId && audioBlobUrlCache.has(cacheKey)) {
                 return audioBlobUrlCache.get(cacheKey);
             }
 
             // 若首次答错触发的解析语音仍在后台生成中，直接等待其生成完毕再播放
-            if (qId && pendingAudioGenerationPromises.has(cacheKey)) {
+            if (!isMock && qId && pendingAudioGenerationPromises.has(cacheKey)) {
                 try {
                     const generated = await pendingAudioGenerationPromises.get(cacheKey);
                     if (generated && generated.url) return generated;
                 } catch {}
             }
 
+            const audioCol = isMock ? "mock_audio" : "sat_question_audio";
+            const taskCol = isMock ? "mock_audio_tasks" : "audio_generation_tasks";
+            const qCol = isMock ? "mock_questions" : "sat_questions";
+            const idbKey = isMock ? ("mock::" + qId) : qId;
+
             if (qId) {
                 let stored = null;
                 if (useCloudDb && currentUser) {
                     try {
-                        const snap = await getDoc(doc(db, "artifacts", subjectDef.appId, "public", "data", "sat_question_audio", qId));
+                        const snap = await getDoc(doc(db, "artifacts", subjectDef.appId, "public", "data", audioCol, qId));
                         if (snap.exists()) stored = snap.data();
                     } catch (err) {
                         console.warn("Cloud audio fetch failed:", err);
@@ -1577,11 +1827,75 @@
                 }
                 if (!stored) {
                     try {
-                        stored = await idbGetAudio(subjectDef.audioIdbName, qId);
+                        stored = await idbGetAudio(subjectDef.audioIdbName, idbKey);
                     } catch {}
                 }
+                // If regular (non-mock) question has no audio yet (e.g. answered right on 1st try, now reviewing audio), auto-generate & cache it
+                if (!stored && !isMock && rawText && rawText.trim()) {
+                    try {
+                        const generated = await ensureAndGenerateQuestionAudio(subjectDef, question);
+                        if (generated && generated.url) return generated;
+                    } catch (err) {
+                        console.warn("On-demand regular audio generation failed:", err);
+                    }
+                }
+                // If mock question has no audio yet, synthesize directly if TTS key is synced OR dispatch mock_audio_tasks
+                if (!stored && isMock && rawText && rawText.trim()) {
+                    const ttsCfg = resolveEffectiveTtsConfig(subjectDef);
+                    if (ttsCfg && ttsCfg.apiKey) {
+                        try {
+                            const synth = await synthesizeEnglishAudioBase64(rawText, ttsCfg);
+                            const record = {
+                                questionId: qId,
+                                audioBase64: synth.audioBase64,
+                                mimeType: synth.mimeType,
+                                voiceName: synth.voiceName,
+                                englishText: synth.englishText,
+                                source: "auto_mock_review",
+                                updatedAt: Date.now()
+                            };
+                            try { await idbPutAudio(subjectDef.audioIdbName, { ...record, questionId: idbKey }); } catch {}
+                            if (useCloudDb && currentUser) {
+                                await setDoc(doc(db, "artifacts", subjectDef.appId, "public", "data", audioCol, qId), record);
+                                await setDoc(doc(db, "artifacts", subjectDef.appId, "public", "data", qCol, qId), { hasAudio: true }, { merge: true });
+                            }
+                            stored = record;
+                        } catch (err) {
+                            console.warn("Direct mock TTS generation failed:", err);
+                        }
+                    }
+                    if (!stored && useCloudDb && currentUser) {
+                        try {
+                            await setDoc(
+                                doc(db, "artifacts", subjectDef.appId, "public", "data", taskCol, qId),
+                                {
+                                    questionId: qId,
+                                    questionTitle: question.title || "",
+                                    status: "pending",
+                                    trigger: "mock_result_review",
+                                    requestedAt: Date.now()
+                                }
+                            );
+                            const generatedRec = await waitForCloudAudioDoc(subjectDef, qId, 12000, true);
+                            if (generatedRec && generatedRec.audioBase64) {
+                                stored = generatedRec;
+                                try { await idbPutAudio(subjectDef.audioIdbName, { ...generatedRec, questionId: idbKey }); } catch {}
+                            }
+                        } catch (err) {
+                            console.warn("Mock audio task dispatch failed:", err);
+                        }
+                    }
+                }
                 if (stored && stored.audioBase64) {
-                    return cacheAudioRecordAndReturn(subjectDef, qId, stored, rawText);
+                    const bytes = base64ToUint8Array(stored.audioBase64);
+                    const blob = new Blob([bytes], { type: stored.mimeType || "audio/mpeg" });
+                    const url = URL.createObjectURL(blob);
+                    const result = {
+                        url,
+                        englishText: stored.englishText || prepareSpeechText(rawText)
+                    };
+                    audioBlobUrlCache.set(cacheKey, result);
+                    return result;
                 }
             }
 
@@ -1746,6 +2060,8 @@
             let displayText = rawText.trim();
 
             answerBadge.textContent = `Correct Answer: ${correctDisplay}`;
+            const pauseBtn = document.getElementById("btn-pause-resume-popup");
+            if (pauseBtn) pauseBtn.textContent = "⏸️ Pause";
             contentEl.innerHTML = "";
             progressBar.style.width = "0%";
             const popupAudioKey = `${subjectDef.appId}::${question?.id || ""}`;
@@ -1961,7 +2277,18 @@
                     isAnswered: false,
                     targetDifficulty: "medium",
                     streak: 0,
-                    sequentialIndex: 0
+                    sequentialIndex: 0,
+                    activeSetTimerId: null,
+                    activeSetStartedAt: null,
+                    activeSetDeadlineAt: null,
+                    activeSetTimeLimitMin: null,
+                    activeSetTimeUpNotified: false,
+                    mockExams: [],
+                    mockQuestionsMap: new Map(),
+                    mockResults: [],
+                    activeMockSession: null,
+                    activeMockResultView: null,
+                    activeReviewState: null
                 };
 
                 this.mountTemplate();
@@ -2001,7 +2328,6 @@
                 tagEl.className = `pane-tag px-2 py-0.5 rounded-full text-[11px] font-semibold border flex-shrink-0 ${th.tagCls}`;
                 this.q(".pane-subtitle").textContent = this.def.subtitle;
 
-                this.q(".stat-strategy").className = `stat-strategy mt-1 text-xs sm:text-sm font-bold truncate ${th.strategyText}`;
                 this.q(".tutor-banner").className = `tutor-banner rounded-2xl p-4 text-white shadow-sm flex items-start gap-3 ${th.bannerBg}`;
                 this.q(".tutor-avatar").textContent = this.def.tutorAvatar;
                 this.q(".tutor-label").textContent = this.def.tutorLabel;
@@ -2026,7 +2352,7 @@
                 this.q(".btn-submit-answer").addEventListener("click", () => this.handleAnswerSubmit());
                 this.q(".btn-next-question").addEventListener("click", () => this.matchAndDisplayNextQuestion(true));
                 this.q(".btn-save-exit-set").addEventListener("click", () => this.saveCurrentSetProgress(true));
-                this.q(".btn-reset-progress").addEventListener("click", () => this.handleResetStudentProgress());
+                this.q(".btn-cancel-set").addEventListener("click", () => this.handleCancelTimedSet());
 
                 const speakBtn = this.q(".btn-speak-explanation");
                 speakBtn.addEventListener("click", () => {
@@ -2049,6 +2375,50 @@
                         this.handleAnswerSubmit();
                     }
                 });
+
+                // Unified Mock Exam Hall & Result Controls
+                this.q(".btn-mh-prev").addEventListener("click", () => this.navigateMockQuestion(-1));
+                this.q(".btn-mh-next").addEventListener("click", () => this.navigateMockQuestion(1));
+                this.q(".btn-mh-submit").addEventListener("click", () => this.confirmSubmitMockExam());
+                this.q(".btn-mh-cancel").addEventListener("click", () => this.confirmCancelMockExam());
+                this.q(".mh-fillin-input").addEventListener("input", (ev) => this.recordMockFillInDraft(ev.target.value));
+                this.q(".btn-mr-back").addEventListener("click", () => {
+                    stopExplanationSpeech();
+                    closeExplanationPopup();
+                    this.state.activeReviewState = null;
+                    this.state.activeMockResultView = null;
+                    this.renderStats();
+                    this.renderWorkspace();
+                });
+
+                // Summary Question Review & Practice Controls
+                this.q(".btn-sr-back-summary").addEventListener("click", () => {
+                    stopExplanationSpeech();
+                    closeExplanationPopup();
+                    this.state.activeReviewState = null;
+                    this.renderWorkspace();
+                });
+                this.q(".btn-sr-prev").addEventListener("click", () => this.navigateSummaryReviewQuestion(-1));
+                this.q(".btn-sr-next").addEventListener("click", () => this.navigateSummaryReviewQuestion(1));
+                this.q(".btn-sr-toggle-hint").addEventListener("click", () => {
+                    if (!this.state.activeReviewState) return;
+                    this.state.activeReviewState.showHint = !this.state.activeReviewState.showHint;
+                    this.renderSummaryQuestionReview();
+                });
+                this.q(".btn-sr-toggle-explanation").addEventListener("click", () => {
+                    if (!this.state.activeReviewState) return;
+                    this.state.activeReviewState.showExplanation = !this.state.activeReviewState.showExplanation;
+                    this.renderSummaryQuestionReview();
+                });
+                this.q(".btn-sr-audio-popup").addEventListener("click", () => this.openSummaryReviewAudioPopup());
+
+                const srSpeakBtn = this.q(".btn-sr-speak-inline");
+                srSpeakBtn.addEventListener("click", () => {
+                    const rev = this.state.activeReviewState;
+                    if (!rev || !rev.question) return;
+                    const qPayload = rev.isMock ? { ...rev.question, _isMockQuestion: true } : rev.question;
+                    toggleSubjectExplanationSpeech(this.def, qPayload, srSpeakBtn);
+                });
             }
 
             // ---- Firestore Path Helpers (Strict artifacts/{appId}/public/data/...) ----
@@ -2061,6 +2431,12 @@
             getPracticeSetsCol() {
                 return collection(db, "artifacts", this.def.appId, "public", "data", "practice_sets");
             }
+            getPracticeSetDoc(setId) {
+                return doc(db, "artifacts", this.def.appId, "public", "data", "practice_sets", setId);
+            }
+            getSetCancellationsCol() {
+                return collection(db, "artifacts", this.def.appId, "public", "data", "practice_set_cancellations");
+            }
             getSetProgressCol() {
                 return collection(db, "artifacts", this.def.appId, "public", "data", "student_set_progress");
             }
@@ -2072,6 +2448,18 @@
             }
             getTtsConfigDoc() {
                 return doc(db, "artifacts", this.def.appId, "public", "data", "tutor_settings", "tts_config");
+            }
+            getMockExamsCol() {
+                return collection(db, "artifacts", this.def.appId, "public", "data", "mock_exams");
+            }
+            getMockQuestionsCol() {
+                return collection(db, "artifacts", this.def.appId, "public", "data", "mock_questions");
+            }
+            getMockQuestionDoc(mqId) {
+                return doc(db, "artifacts", this.def.appId, "public", "data", "mock_questions", mqId);
+            }
+            getMockResultsCol() {
+                return collection(db, "artifacts", this.def.appId, "public", "data", "mock_results");
             }
 
             normalizeQuestion(raw) {
@@ -2202,12 +2590,20 @@
                     setsReady = true;
                     this.renderStats();
                     if (initialRendered) {
-                        if (this.state.activeSetId && !list.some((s) => s.id === this.state.activeSetId)) {
-                            stopExplanationSpeech();
-                            closeExplanationPopup();
-                            this.state.activeSetId = null;
-                            this.state.currentQuestion = null;
-                            showToast(`[${this.def.shortTitle}] This practice set is no longer available.`, "info");
+                        if (this.state.activeSetId) {
+                            const updatedActive = list.find((s) => s.id === this.state.activeSetId);
+                            if (!updatedActive || updatedActive.status === "closed" || updatedActive.status === "cancelled") {
+                                this.stopActiveSetTimer();
+                                stopExplanationSpeech();
+                                closeExplanationPopup();
+                                this.state.activeSetId = null;
+                                this.state.currentQuestion = null;
+                                if (!updatedActive || updatedActive.status === "closed") {
+                                    showToast(`[${this.def.shortTitle}] This practice set is no longer available.`, "info");
+                                }
+                            } else {
+                                this.syncActiveSetTimerWithSetConfig(updatedActive);
+                            }
                         }
                         this.renderWorkspace();
                     } else {
@@ -2267,6 +2663,28 @@
                         delete sharedCloudTtsConfigs[this.def.appId];
                     }
                 }, (err) => console.warn(`[${this.def.key}] TTS config snapshot error:`, err));
+
+                // 实时同步独立模考题库 (mock_exams / mock_questions / mock_results)
+                onSnapshot(this.getMockExamsCol(), (snap) => {
+                    const list = [];
+                    snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                    this.state.mockExams = sortPracticeSets(list).filter((e) => !e.isArchived);
+                }, (err) => console.warn(`[${this.def.key}] Mock exams snapshot error:`, err));
+
+                onSnapshot(this.getMockQuestionsCol(), (snap) => {
+                    const map = new Map();
+                    snap.forEach((d) => map.set(d.id, this.normalizeQuestion({ id: d.id, ...d.data(), _isMockQuestion: true })));
+                    this.state.mockQuestionsMap = map;
+                    this.renderStats();
+                }, (err) => console.warn(`[${this.def.key}] Mock questions snapshot error:`, err));
+
+                onSnapshot(this.getMockResultsCol(), (snap) => {
+                    const list = [];
+                    snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+                    this.state.mockResults = list;
+                    this.renderStats();
+                }, (err) => console.warn(`[${this.def.key}] Mock results snapshot error:`, err));
             }
 
             loadFromLocalDb() {
@@ -2308,6 +2726,17 @@
                 const storedProgress = readLS(keys.SET_PROGRESS, {});
                 this.state.setProgressMap = storedProgress && typeof storedProgress === "object" ? storedProgress : {};
 
+                const storedMockExams = readLS(keys.MOCK_EXAMS, []);
+                this.state.mockExams = Array.isArray(storedMockExams) ? sortPracticeSets(storedMockExams) : [];
+                const storedMockQs = readLS(keys.MOCK_QUESTIONS, []);
+                this.state.mockQuestionsMap = new Map(
+                    (Array.isArray(storedMockQs) ? storedMockQs : []).map((mq) => [mq.id, this.normalizeQuestion({ ...mq, _isMockQuestion: true })])
+                );
+                const storedMockRes = readLS(keys.MOCK_RESULTS, []);
+                this.state.mockResults = Array.isArray(storedMockRes)
+                    ? [...storedMockRes].sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0))
+                    : [];
+
                 this.updateScopeAndStrategyUI();
                 this.renderStats();
                 this.renderWorkspace();
@@ -2316,7 +2745,12 @@
             // ---- Practice Set Calculations & Lobby ----
             getSetProgressSummary(setObj) {
                 const qById = new Map(this.state.questions.map((q) => [q.id, q]));
-                const validQuestionIds = (setObj?.questionIds || []).filter((qid) => qById.has(qid));
+                if (this.state.mockQuestionsMap) {
+                    this.state.mockQuestionsMap.forEach((mq, id) => { if (!qById.has(id)) qById.set(id, mq); });
+                }
+                const validQuestionIds = setObj?.setType === "mock"
+                    ? (Array.isArray(setObj?.questionIds) ? setObj.questionIds : [])
+                    : (setObj?.questionIds || []).filter((qid) => qById.has(qid));
                 const validSet = new Set(validQuestionIds);
                 const setAttempts = this.state.attempts
                     .filter((a) => a.setId === setObj.id && validSet.has(a.questionId))
@@ -2337,10 +2771,14 @@
                     else wrongCount++;
                 });
                 const accuracy = completedCount > 0 ? Math.round((correctCount / completedCount) * 100) : null;
-                const isCompleted = totalCount > 0 && remainingIds.length === 0;
+                const isCompleted = setObj?.status === "completed" || (totalCount > 0 && remainingIds.length === 0);
                 const savedState = this.state.setProgressMap?.[setObj.id] || null;
                 const hasSavedProgress = completedCount > 0
                     || Boolean(savedState && savedState.currentQuestionId && remainingIds.includes(savedState.currentQuestionId));
+
+                const latestTimestamp = setAttempts.length > 0
+                    ? (setAttempts[setAttempts.length - 1].timestamp || 0)
+                    : 0;
 
                 return {
                     validQuestionIds,
@@ -2353,24 +2791,105 @@
                     accuracy,
                     isCompleted,
                     savedState,
-                    hasSavedProgress
+                    hasSavedProgress,
+                    latestByQid,
+                    latestTimestamp
                 };
             }
 
             getOpenIncompleteSets() {
                 return (this.state.practiceSets || []).filter((s) => {
-                    if (s.status === "closed") return false;
+                    if (s.status === "closed" || s.status === "cancelled" || s.status === "completed") return false;
+                    if (s.setType === "mock") {
+                        return Array.isArray(s.questionIds) && s.questionIds.length > 0;
+                    }
                     const summary = this.getSetProgressSummary(s);
                     return summary.totalCount > 0 && !summary.isCompleted;
                 });
             }
 
-            updateScopeAndStrategyUI() {
-                const stratKey = this.state.config.strategy || "sequential";
-                const stratInfo = STRATEGY_META[stratKey] || STRATEGY_META.sequential;
-                this.q(".stat-strategy").textContent = stratInfo.name;
-                this.q(".stat-strategy-sub").textContent = stratInfo.desc;
+            stopActiveSetTimer() {
+                if (this.state.activeSetTimerId) {
+                    clearInterval(this.state.activeSetTimerId);
+                    this.state.activeSetTimerId = null;
+                }
+                this.state.activeSetStartedAt = null;
+                this.state.activeSetDeadlineAt = null;
+                this.state.activeSetTimeLimitMin = null;
+                this.state.activeSetTimeUpNotified = false;
+            }
 
+            renderActiveSetTimerBadge() {
+                const badge = this.q(".active-set-timer-badge");
+                if (!badge) return;
+                const limitMin = this.state.activeSetTimeLimitMin;
+                if (!limitMin || !this.state.activeSetDeadlineAt) {
+                    badge.classList.remove("hidden");
+                    badge.textContent = "🔓 No Time Limit";
+                    badge.className = "active-set-timer-badge px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200";
+                    return;
+                }
+                badge.classList.remove("hidden");
+                const remainingMs = this.state.activeSetDeadlineAt - Date.now();
+                const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
+                const totalSec = limitMin * 60;
+
+                if (remainingSec <= 0) {
+                    badge.textContent = "⏰ 00:00 (Time's Up)";
+                    badge.className = "active-set-timer-badge px-2.5 py-0.5 rounded-full font-mono text-xs font-bold bg-rose-600 text-white border border-rose-700 animate-pulse";
+                    if (!this.state.activeSetTimeUpNotified) {
+                        this.state.activeSetTimeUpNotified = true;
+                        showToast(`⏰ [${this.def.shortTitle}] Time's up! You may finish up or cancel this set.`, "error");
+                    }
+                } else if (remainingSec <= 60) {
+                    badge.textContent = `⏱️ ${formatCountdownClock(remainingSec)} left`;
+                    badge.className = "active-set-timer-badge px-2.5 py-0.5 rounded-full font-mono text-xs font-bold bg-rose-100 text-rose-700 border border-rose-300 animate-pulse";
+                } else if (remainingSec <= Math.min(180, Math.floor(totalSec * 0.2))) {
+                    badge.textContent = `⏱️ ${formatCountdownClock(remainingSec)} left`;
+                    badge.className = "active-set-timer-badge px-2.5 py-0.5 rounded-full font-mono text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300";
+                } else {
+                    badge.textContent = `⏱️ ${formatCountdownClock(remainingSec)} left`;
+                    badge.className = "active-set-timer-badge px-2.5 py-0.5 rounded-full font-mono text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200";
+                }
+            }
+
+            startActiveSetTimer(limitMinutes) {
+                this.stopActiveSetTimer();
+                const cleanMin = normalizeTimeLimitMinutes(limitMinutes);
+                if (!cleanMin) {
+                    this.renderActiveSetTimerBadge();
+                    return;
+                }
+                const now = Date.now();
+                this.state.activeSetTimeLimitMin = cleanMin;
+                this.state.activeSetStartedAt = now;
+                this.state.activeSetDeadlineAt = now + cleanMin * 60 * 1000;
+                this.state.activeSetTimeUpNotified = false;
+                this.renderActiveSetTimerBadge();
+                this.state.activeSetTimerId = setInterval(() => {
+                    this.renderActiveSetTimerBadge();
+                }, 1000);
+            }
+
+            syncActiveSetTimerWithSetConfig(setObj) {
+                const newLimit = normalizeTimeLimitMinutes(setObj?.timeLimitMinutes);
+                const oldLimit = this.state.activeSetTimeLimitMin;
+                if (newLimit === oldLimit) return;
+                if (!newLimit) {
+                    this.stopActiveSetTimer();
+                    this.renderActiveSetTimerBadge();
+                } else if (!oldLimit) {
+                    this.startActiveSetTimer(newLimit);
+                } else {
+                    const startTs = this.state.activeSetStartedAt || Date.now();
+                    this.state.activeSetTimeLimitMin = newLimit;
+                    this.state.activeSetDeadlineAt = startTs + newLimit * 60 * 1000;
+                    this.state.activeSetTimeUpNotified = false;
+                    this.renderActiveSetTimerBadge();
+                }
+            }
+
+            updateScopeAndStrategyUI() {
                 const scopeEl = this.q(".stat-focus-scope");
                 const activeSet = this.state.activeSetId ? this.state.practiceSets.find((s) => s.id === this.state.activeSetId) : null;
                 if (activeSet) {
@@ -2418,15 +2937,54 @@
                     accBadge.textContent = `Accuracy: ${summary.accuracy}% (${summary.correctCount}/${summary.completedCount})`;
                     accBadge.className = `active-set-accuracy-badge px-2 py-0.5 rounded-full text-[11px] font-bold ${cls}`;
                 }
+
+                const limitMin = normalizeTimeLimitMinutes(activeSet.timeLimitMinutes);
+                const saveExitBtn = this.q(".btn-save-exit-set");
+                const cancelSetBtn = this.q(".btn-cancel-set");
+                if (limitMin) {
+                    if (saveExitBtn) saveExitBtn.classList.add("hidden");
+                    if (cancelSetBtn) cancelSetBtn.classList.remove("hidden");
+                } else {
+                    if (saveExitBtn) saveExitBtn.classList.remove("hidden");
+                    if (cancelSetBtn) cancelSetBtn.classList.add("hidden");
+                }
+                this.renderActiveSetTimerBadge();
             }
 
             renderWorkspace() {
+                const hallEl = this.q(".mock-exam-hall-card");
+                const resultEl = this.q(".mock-exam-result-card");
+                const reviewEl = this.q(".summary-review-question-card");
                 const lobbyEl = this.q(".sets-lobby-section");
                 const activeBar = this.q(".active-set-bar");
                 const questionCard = this.q(".question-card");
                 const completeCard = this.q(".daily-complete-card");
 
                 this.updateScopeAndStrategyUI();
+
+                if (this.state.activeMockSession) {
+                    [resultEl, reviewEl, lobbyEl, activeBar, questionCard, completeCard].forEach((el) => el?.classList.add("hidden"));
+                    hallEl?.classList.remove("hidden");
+                    this.renderMockExamHall();
+                    return;
+                }
+                hallEl?.classList.add("hidden");
+
+                if (this.state.activeMockResultView && this.state.activeReviewState) {
+                    [resultEl, lobbyEl, activeBar, questionCard, completeCard].forEach((el) => el?.classList.add("hidden"));
+                    reviewEl?.classList.remove("hidden");
+                    this.renderSummaryQuestionReview();
+                    return;
+                }
+                reviewEl?.classList.add("hidden");
+
+                if (this.state.activeMockResultView) {
+                    [lobbyEl, activeBar, questionCard, completeCard].forEach((el) => el?.classList.add("hidden"));
+                    resultEl?.classList.remove("hidden");
+                    this.renderMockExamResultView();
+                    return;
+                }
+                resultEl?.classList.add("hidden");
 
                 if (this.state.activeSetId) {
                     const activeSet = this.state.practiceSets.find((s) => s.id === this.state.activeSetId);
@@ -2499,36 +3057,59 @@
                         ? "--%"
                         : `${summary.accuracy}% (${summary.correctCount}/${summary.completedCount})`;
 
+                    const isMockSet = setObj.setType === "mock";
+                    const limitMin = normalizeTimeLimitMinutes(setObj.timeLimitMinutes) || (isMockSet ? (this.def.key === "math" ? 35 : 32) : null);
+                    const modLabel = String(setObj.module || "").toLowerCase().includes("2") ? "Module 2" : "Module 1";
+                    const mockBadgeHtml = isMockSet
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300 flex-shrink-0">🏆 Mock · ${modLabel}</span>`
+                        : "";
+                    const timeBadgeHtml = limitMin
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 flex-shrink-0">⏱️ Time Limit: ${limitMin} min</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 flex-shrink-0">🔓 No Time Limit</span>`;
+                    const progressBadgeHtml = isMockSet
+                        ? ""
+                        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${
+                            summary.hasSavedProgress
+                                ? "bg-amber-100 text-amber-800"
+                                : "bg-emerald-100 text-emerald-700"
+                        }">${summary.hasSavedProgress ? "⏸ In Progress" : "🆕 New"}</span>`;
+
                     const card = document.createElement("div");
-                    card.className = `rounded-2xl border border-slate-200 ${th.setCardHover} bg-slate-50/70 p-4 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+                    card.className = `rounded-2xl border ${isMockSet ? "border-amber-300/90 bg-amber-50/35 hover:border-amber-400" : `border-slate-200 ${th.setCardHover} bg-slate-50/70`} p-4 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
                     card.innerHTML = `
                         <div class="min-w-0 flex-1 space-y-1.5">
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] font-bold ${th.lobbyBadge} border">#${orderIdx + 1}</span>
                                 <span class="px-2 py-0.5 rounded-lg font-mono text-[11px] font-bold bg-slate-900 text-white">${escapeHtml(setObj.serialNumber || "")}</span>
+                                ${mockBadgeHtml}
                                 <h4 class="text-sm font-bold text-slate-900 truncate set-title"></h4>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                    summary.hasSavedProgress
-                                        ? "bg-amber-100 text-amber-800"
-                                        : "bg-emerald-100 text-emerald-700"
-                                }">
-                                    ${summary.hasSavedProgress ? "⏸ In Progress" : "🆕 New"}
-                                </span>
+                                ${timeBadgeHtml}
+                                ${progressBadgeHtml}
                             </div>
                             <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                                <span>Done <strong class="text-slate-800">${summary.completedCount}/${summary.totalCount}</strong></span>
-                                <span>·</span>
-                                <span>Acc <strong class="${accColor}">${accText}</strong></span>
-                                <span>·</span>
-                                <span><strong class="${th.progressText}">${summary.remainingIds.length}</strong> left</span>
+                                ${isMockSet
+                                    ? `<span><strong class="text-slate-800">${summary.totalCount}</strong> questions</span>
+                                       <span>·</span>
+                                       <span class="font-semibold text-amber-800">Free nav &amp; edit before submit · No hints</span>
+                                       <span>·</span>
+                                       <span class="font-semibold text-rose-600">No Save</span>`
+                                    : `<span>Done <strong class="text-slate-800">${summary.completedCount}/${summary.totalCount}</strong></span>
+                                       <span>·</span>
+                                       <span>Acc <strong class="${accColor}">${accText}</strong></span>
+                                       <span>·</span>
+                                       <span><strong class="${th.progressText}">${summary.remainingIds.length}</strong> left</span>
+                                       <span>·</span>
+                                       ${limitMin
+                                           ? `<span class="font-semibold text-rose-600">No Save · Finish in one sitting</span>`
+                                           : `<span class="text-slate-500">Save &amp; resume anytime</span>`}`}
                                 ${createdStr ? `<span>· ${createdStr}</span>` : ""}
                             </div>
-                            <div class="w-full max-w-sm h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+                            ${isMockSet ? "" : `<div class="w-full max-w-sm h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
                                 <div class="h-full ${th.progressBar} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-                            </div>
+                            </div>`}
                         </div>
-                        <button type="button" class="btn-enter-set px-4 py-2 rounded-xl text-xs font-semibold text-white ${th.primaryBtn} shadow-xs transition-colors cursor-pointer flex-shrink-0">
-                            ${summary.hasSavedProgress ? "▶ Resume" : "▶ Start"}
+                        <button type="button" class="btn-enter-set px-4 py-2 rounded-xl text-xs font-semibold text-white ${isMockSet ? "bg-amber-600 hover:bg-amber-700" : th.primaryBtn} shadow-xs transition-colors cursor-pointer flex-shrink-0">
+                            ${isMockSet ? `🏆 Start Mock (${limitMin} min)` : (limitMin ? `⏱ Start (${limitMin} min)` : (summary.hasSavedProgress ? "▶ Resume" : "▶ Start"))}
                         </button>
                     `;
                     card.querySelector(".set-title").textContent = setObj.name || `${this.def.title} Set`;
@@ -2539,6 +3120,14 @@
 
             async saveCurrentSetProgress(andExit = false) {
                 const setId = this.state.activeSetId;
+                const activeSet = setId ? this.state.practiceSets.find((s) => s.id === setId) : null;
+                if (activeSet && normalizeTimeLimitMinutes(activeSet.timeLimitMinutes)) {
+                    if (andExit) {
+                        this.handleCancelTimedSet();
+                    }
+                    return;
+                }
+
                 if (setId && this.state.currentQuestion && !this.state.isAnswered) {
                     const fillInInput = this.q(".q-fillin-input");
                     const payload = {
@@ -2564,6 +3153,7 @@
                 }
 
                 if (andExit) {
+                    this.stopActiveSetTimer();
                     stopExplanationSpeech();
                     closeExplanationPopup();
                     this.state.activeSetId = null;
@@ -2587,9 +3177,140 @@
                 }
             }
 
+            handleCancelTimedSet() {
+                const setId = this.state.activeSetId;
+                const activeSet = setId ? this.state.practiceSets.find((s) => s.id === setId) : null;
+                if (!activeSet) return;
+                const limitMin = normalizeTimeLimitMinutes(activeSet.timeLimitMinutes);
+                if (!limitMin) {
+                    this.saveCurrentSetProgress(true);
+                    return;
+                }
+
+                const summary = this.getSetProgressSummary(activeSet);
+                openConfirmModal(
+                    `Cancel Timed ${this.def.shortTitle} Set?`,
+                    `This set has a ${limitMin}-minute time limit and cannot be saved to resume later (${summary.completedCount}/${summary.totalCount} answered so far). If you cancel now, this set will disappear from your list and a cancellation record will be sent to your instructor.`,
+                    async () => {
+                        await this.executeCancelTimedSet(activeSet);
+                    },
+                    {
+                        okText: "✖ Confirm Cancel",
+                        okClass: "px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer",
+                        cancelText: "Keep Working"
+                    }
+                );
+            }
+
+            async executeCancelTimedSet(activeSet) {
+                if (!activeSet) return;
+                const nowTs = Date.now();
+                const summary = this.getSetProgressSummary(activeSet);
+                const limitMin = normalizeTimeLimitMinutes(activeSet.timeLimitMinutes);
+                const elapsedSec = this.state.activeSetStartedAt
+                    ? Math.max(1, Math.round((nowTs - this.state.activeSetStartedAt) / 1000))
+                    : 0;
+                const curQ = this.state.currentQuestion;
+
+                const cancelPatch = {
+                    status: "cancelled",
+                    cancelledAt: nowTs,
+                    cancelledReason: "student_cancelled",
+                    cancelledElapsedSeconds: elapsedSec,
+                    cancelledCompletedCount: summary.completedCount,
+                    cancelledTotalCount: summary.totalCount,
+                    cancelledCorrectCount: summary.correctCount,
+                    cancelledRemainingCount: summary.remainingIds.length,
+                    cancelledOnQuestionId: curQ?.id || "",
+                    cancelledOnQuestionTitle: curQ?.title || ""
+                };
+
+                const cancelLogRecord = {
+                    setId: activeSet.id,
+                    setSerialNumber: activeSet.serialNumber || "",
+                    setName: activeSet.name || "",
+                    timeLimitMinutes: limitMin,
+                    completedCount: summary.completedCount,
+                    totalCount: summary.totalCount,
+                    correctCount: summary.correctCount,
+                    remainingCount: summary.remainingIds.length,
+                    elapsedSeconds: elapsedSec,
+                    currentQuestionId: curQ?.id || "",
+                    currentQuestionTitle: curQ?.title || "",
+                    cancelledAt: nowTs,
+                    reason: "student_cancelled"
+                };
+
+                this.stopActiveSetTimer();
+                stopExplanationSpeech();
+                closeExplanationPopup();
+
+                // Update local state immediately so the set disappears from frontend without lag
+                const idx = this.state.practiceSets.findIndex((s) => s.id === activeSet.id);
+                if (idx >= 0) {
+                    this.state.practiceSets[idx] = { ...this.state.practiceSets[idx], ...cancelPatch };
+                    writeLS(this.def.lsKeys.PRACTICE_SETS, this.state.practiceSets);
+                }
+
+                const existingLocalCancels = readLS(this.def.lsKeys.SET_CANCELLATIONS, []);
+                const nextLocalCancels = Array.isArray(existingLocalCancels) ? existingLocalCancels : [];
+                nextLocalCancels.push({ id: "cancel_" + nowTs, ...cancelLogRecord });
+                writeLS(this.def.lsKeys.SET_CANCELLATIONS, nextLocalCancels);
+
+                if (useCloudDb && currentUser) {
+                    try {
+                        await setDoc(this.getPracticeSetDoc(activeSet.id), cancelPatch, { merge: true });
+                    } catch (err) {
+                        console.warn(`[${this.def.key}] Cloud set cancel status update failed:`, err);
+                    }
+                    try {
+                        await addDoc(this.getSetCancellationsCol(), cancelLogRecord);
+                    } catch (err) {
+                        console.warn(`[${this.def.key}] Cloud cancellation log write failed:`, err);
+                    }
+                }
+
+                await this.clearSavedSetProgress(activeSet.id);
+                this.state.activeSetId = null;
+                this.state.currentQuestion = null;
+                this.state.selectedOptionIndex = null;
+                this.state.isAnswered = false;
+                this.renderStats();
+                this.renderWorkspace();
+                showToast(`🚫 [${this.def.shortTitle}] Set "${activeSet.name}" cancelled. Instructor has been notified.`, "info");
+            }
+
             enterPracticeSet(setId) {
                 const setObj = this.state.practiceSets.find((s) => s.id === setId);
-                if (!setObj) return;
+                if (!setObj || setObj.status === "closed" || setObj.status === "cancelled" || setObj.status === "completed") {
+                    this.renderWorkspace();
+                    return;
+                }
+                if (setObj.setType === "mock") {
+                    const lim = normalizeTimeLimitMinutes(setObj.timeLimitMinutes) || (this.def.key === "math" ? 35 : 32);
+                    const qCount = (setObj.questionIds || []).length;
+                    openConfirmModal(
+                        `Start Timed Mock Exam (${lim} min)`,
+                        `This mock exam "${setObj.name || setObj.serialNumber}" has ${qCount} questions with a strict ${lim}-minute timer. During the exam, you can freely navigate and edit any answer, with no hints or immediate feedback. You cannot save & exit (cancelling removes the set and notifies your instructor). Ready to start?`,
+                        () => {
+                            this.startMockExamSession({
+                                examId: setObj.mockExamId || setObj.id,
+                                practiceSetId: setObj.id,
+                                module: setObj.module || "module1",
+                                code: setObj.mockCode || setObj.serialNumber || "",
+                                name: setObj.name || "Mock Exam",
+                                timeLimitMinutes: lim,
+                                questionIds: setObj.questionIds || []
+                            });
+                        },
+                        {
+                            okText: `🏆 Start Mock (${lim} min)`,
+                            okClass: "px-4 py-2 rounded-xl text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700 cursor-pointer",
+                            cancelText: "Not Yet"
+                        }
+                    );
+                    return;
+                }
                 const summary = this.getSetProgressSummary(setObj);
                 if (summary.isCompleted) {
                     showToast("This practice set is already completed!", "info");
@@ -2597,9 +3318,48 @@
                     return;
                 }
 
+                const limitMin = normalizeTimeLimitMinutes(setObj.timeLimitMinutes);
+                if (limitMin) {
+                    openConfirmModal(
+                        `Start Timed ${this.def.shortTitle} Set (${limitMin} min)`,
+                        `This practice set has a ${limitMin}-minute time limit (${summary.remainingIds.length} question${summary.remainingIds.length === 1 ? "" : "s"} remaining). Once started, you cannot save and exit—you can only finish or cancel (cancelling removes the set and sends a record to your instructor). Ready to begin?`,
+                        () => {
+                            this.beginPracticeSetSession(setId, limitMin);
+                        },
+                        {
+                            okText: `⏱ Start (${limitMin} min)`,
+                            okClass: `px-4 py-2 rounded-xl text-sm font-semibold text-white ${this.def.theme.primaryBtn} cursor-pointer`,
+                            cancelText: "Not Yet"
+                        }
+                    );
+                    return;
+                }
+
+                this.beginPracticeSetSession(setId, null);
+            }
+
+            beginPracticeSetSession(setId, limitMin = null) {
+                const setObj = this.state.practiceSets.find((s) => s.id === setId);
+                if (!setObj || setObj.status === "closed" || setObj.status === "cancelled") return;
+                const summary = this.getSetProgressSummary(setObj);
+                if (summary.isCompleted) {
+                    this.renderWorkspace();
+                    return;
+                }
+
                 this.state.activeSetId = setId;
                 this.state.sequentialIndex = 0;
 
+                if (limitMin) {
+                    this.clearSavedSetProgress(setId);
+                    this.startActiveSetTimer(limitMin);
+                    this.renderWorkspace();
+                    this.matchAndDisplayNextQuestion(false);
+                    return;
+                }
+
+                this.stopActiveSetTimer();
+                this.state.activeSetStartedAt = Date.now();
                 const saved = summary.savedState;
                 if (saved && saved.currentQuestionId && summary.remainingIds.includes(saved.currentQuestionId)) {
                     const q = this.state.questions.find((item) => item.id === saved.currentQuestionId);
@@ -2638,15 +3398,25 @@
 
                 const summary = this.getSetProgressSummary(activeSet);
                 if (summary.remainingIds.length === 0) {
+                    const elapsedSeconds = this.state.activeSetStartedAt
+                        ? Math.max(1, Math.round((Date.now() - this.state.activeSetStartedAt) / 1000))
+                        : null;
+                    this.stopActiveSetTimer();
                     const finishedName = activeSet.name || activeSet.serialNumber;
                     const finalAccText = summary.accuracy !== null ? `${summary.accuracy}% (${summary.correctCount}/${summary.totalCount})` : "--%";
                     this.clearSavedSetProgress(activeSet.id);
+                    const resultView = this.buildPracticeSetResultView(activeSet, {
+                        elapsedSeconds,
+                        completedAt: Date.now()
+                    });
                     this.state.activeSetId = null;
                     this.state.currentQuestion = null;
                     this.state.selectedOptionIndex = null;
                     this.state.isAnswered = false;
-                    this.renderWorkspace();
+                    this.state.activeReviewState = null;
+                    this.state.activeMockResultView = resultView;
                     this.renderStats();
+                    this.renderWorkspace();
                     showToast(`🎉 [${this.def.shortTitle}] Set "${finishedName}" completed! Accuracy: ${finalAccText}`, "success");
                     return;
                 }
@@ -3115,7 +3885,7 @@
 
                 const updatedSummary = this.getSetProgressSummary(activeSet);
                 nextBtn.textContent = updatedSummary.remainingIds.length === 0
-                    ? "🎉 Finish Set & Return"
+                    ? "🎉 Finish Set & View Summary"
                     : "Next Question →";
 
                 if (!solvedOnFirstTry) {
@@ -3144,172 +3914,1348 @@
                 }
             }
 
-            renderStats() {
-                const total = this.state.attempts.length;
-                const correct = this.state.attempts.filter((a) => isAttemptCountedCorrect(a)).length;
-                this.q(".stat-total").textContent = String(total);
-                this.q(".stat-accuracy").textContent = total > 0 ? `${Math.round((correct / total) * 100)}%` : "--%";
-                this.q(".stat-streak").textContent = String(this.state.streak);
-
-                // Practice Set Accuracy
-                const setAccEl = this.q(".set-accuracy-list");
-                const setAccCountEl = this.q(".set-accuracy-count");
-                const allSets = this.state.practiceSets || [];
-                setAccCountEl.textContent = `${allSets.length} set${allSets.length === 1 ? "" : "s"}`;
-
-                if (allSets.length === 0) {
-                    setAccEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No practice sets available yet.</p>`;
-                } else {
-                    setAccEl.innerHTML = "";
-                    allSets.forEach((setObj) => {
-                        const summary = this.getSetProgressSummary(setObj);
-                        const acc = summary.accuracy;
-                        const barColor = acc === null
-                            ? "bg-slate-200"
-                            : acc >= 75
-                                ? "bg-emerald-500"
-                                : acc >= 50
-                                    ? "bg-amber-500"
-                                    : "bg-rose-500";
-                        const accTextColor = acc === null
-                            ? "text-slate-400"
-                            : acc >= 75
-                                ? "text-emerald-600"
-                                : acc >= 50
-                                    ? "text-amber-600"
-                                    : "text-rose-600";
-                        const statusPill = summary.isCompleted
-                            ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-700">✓ Done</span>`
-                            : summary.completedCount > 0
-                                ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-700">In Progress</span>`
-                                : `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-500">New</span>`;
-
-                        const item = document.createElement("div");
-                        item.className = "rounded-xl bg-slate-50/90 border border-slate-200/70 p-2.5 space-y-1.5";
-                        item.innerHTML = `
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-1.5 min-w-0">
-                                    <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-bold flex-shrink-0">${escapeHtml(setObj.serialNumber || "--")}</span>
-                                    <span class="text-xs font-semibold text-slate-800 truncate set-acc-name"></span>
-                                </div>
-                                ${statusPill}
-                            </div>
-                            <div class="flex items-center justify-between text-[11px]">
-                                <span class="text-slate-500">${summary.completedCount}/${summary.totalCount} done</span>
-                                <span class="font-bold ${accTextColor}">
-                                    ${acc !== null ? `${acc}% (${summary.correctCount}/${summary.completedCount})` : "--%"}
-                                </span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-                                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${acc !== null ? Math.max(acc, 6) : 0}%"></div>
-                            </div>
-                        `;
-                        item.querySelector(".set-acc-name").textContent = setObj.name || "Practice Set";
-                        setAccEl.appendChild(item);
-                    });
+            buildPracticeSetResultView(setObj, opts = {}) {
+                const summary = this.getSetProgressSummary(setObj);
+                const qById = new Map(this.state.questions.map((q) => [q.id, q]));
+                if (this.state.mockQuestionsMap) {
+                    this.state.mockQuestionsMap.forEach((mq, id) => { if (!qById.has(id)) qById.set(id, mq); });
                 }
+                const letters = ["A", "B", "C", "D"];
+                const qIds = summary.validQuestionIds.length > 0
+                    ? summary.validQuestionIds
+                    : (Array.isArray(setObj?.questionIds) ? setObj.questionIds : []);
 
-                // Mastery by Domain
-                const masteryEl = this.q(".type-mastery-list");
-                const typeStats = {};
-                this.getQuestionTypes().forEach((t) => {
-                    typeStats[t.id] = { meta: t, total: 0, correct: 0 };
-                });
-                this.state.attempts.forEach((a) => {
-                    const tid = a.questionType || this.def.defaultTypeId;
-                    if (!typeStats[tid]) typeStats[tid] = { meta: this.getTypeMeta(tid), total: 0, correct: 0 };
-                    typeStats[tid].total++;
-                    if (isAttemptCountedCorrect(a)) typeStats[tid].correct++;
+                let correctCount = 0;
+                let wrongCount = 0;
+                let unansweredCount = 0;
+
+                const items = qIds.map((qid, idx) => {
+                    const q = qById.get(qid) || null;
+                    const att = summary.latestByQid?.get(qid) || null;
+                    const ansType = normalizeAnswerType(att?.answerType || q?.answerType, q?.options);
+                    const isCorrect = att ? isAttemptCountedCorrect(att) : false;
+
+                    let userAnswerDisplay = "Unanswered";
+                    let selectedIndex = null;
+                    let selectedIndices = [];
+                    let submittedAnswer = "";
+                    let submittedAnswers = [];
+                    let finalCorrect = Boolean(isCorrect);
+
+                    if (!att) {
+                        unansweredCount++;
+                    } else if (ansType === "fill_in") {
+                        const hist = Array.isArray(att.submittedAnswers) && att.submittedAnswers.length > 0
+                            ? att.submittedAnswers.map((v) => String(v ?? "").trim()).filter(Boolean)
+                            : (att.submittedAnswer ? [String(att.submittedAnswer).trim()] : []);
+                        submittedAnswers = hist;
+                        submittedAnswer = hist.length > 0 ? hist[hist.length - 1] : "";
+                        userAnswerDisplay = hist.length > 0 ? hist.join(" → ") : "Unanswered";
+                        if (hist.length === 0) unansweredCount++;
+                        if (typeof att.finalCorrect === "boolean") {
+                            finalCorrect = att.finalCorrect;
+                        } else if (submittedAnswer && q) {
+                            finalCorrect = isFillInAnswerMatch(submittedAnswer, q.correctAnswer, q.acceptedAnswers);
+                        }
+                    } else {
+                        if (Array.isArray(att.selectedIndices) && att.selectedIndices.length > 0) {
+                            selectedIndices = att.selectedIndices.filter((i) => typeof i === "number" && i >= 0);
+                            selectedIndex = selectedIndices.length > 0 ? selectedIndices[selectedIndices.length - 1] : null;
+                            userAnswerDisplay = selectedIndices.length > 0
+                                ? selectedIndices.map((i) => letters[i] || "?").join(" → ")
+                                : "Unanswered";
+                        } else if (typeof att.selectedIndex === "number" && att.selectedIndex >= 0) {
+                            selectedIndex = att.selectedIndex;
+                            selectedIndices = [att.selectedIndex];
+                            userAnswerDisplay = letters[att.selectedIndex] || "?";
+                        } else {
+                            unansweredCount++;
+                        }
+                        if (selectedIndex !== null && q) {
+                            finalCorrect = selectedIndex === q.correctIndex;
+                        }
+                    }
+
+                    const correctAnswerDisplay = q
+                        ? formatCorrectAnswerLabel(q)
+                        : (ansType === "fill_in"
+                            ? (String(att?.correctAnswer || "").trim() || "--")
+                            : (letters[att?.correctIndex] || "--"));
+
+                    if (isCorrect) correctCount++;
+                    else wrongCount++;
+
+                    return {
+                        order: idx + 1,
+                        questionId: qid,
+                        title: q?.title || att?.questionTitle || `Question ${idx + 1}`,
+                        questionType: q?.questionType || att?.questionType || this.def.defaultTypeId,
+                        category: q?.category || att?.category || "General",
+                        difficulty: q?.difficulty || att?.difficulty || "medium",
+                        answerType: ansType,
+                        selectedIndex,
+                        selectedIndices,
+                        submittedAnswer,
+                        submittedAnswers,
+                        finalCorrect,
+                        userAnswerDisplay,
+                        correctAnswerDisplay,
+                        attemptsUsed: Number(att?.attemptsUsed) || Math.max(1, selectedIndices.length, submittedAnswers.length),
+                        isCorrect
+                    };
                 });
 
-                masteryEl.innerHTML = "";
-                Object.values(typeStats).forEach((s) => {
-                    const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
-                    const barColor = s.total === 0 ? "bg-slate-200" : pct >= 75 ? "bg-emerald-500" : pct >= 50 ? "bg-amber-500" : "bg-rose-500";
-                    const item = document.createElement("div");
-                    item.className = "space-y-1";
-                    item.innerHTML = `
-                        <div class="flex justify-between gap-2 text-xs">
-                            <span class="font-semibold text-slate-800 truncate">${escapeHtml(s.meta.name)}</span>
-                            <span class="text-slate-500 flex-shrink-0">${s.total > 0 ? `${pct}% (${s.correct}/${s.total})` : "Not started"}</span>
-                        </div>
-                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${s.total > 0 ? Math.max(pct, 6) : 0}%"></div>
-                        </div>
-                    `;
-                    masteryEl.appendChild(item);
+                const submittedAt = opts.completedAt || setObj.completedAt || summary.latestTimestamp || setObj.createdAt || Date.now();
+                const limitMin = normalizeTimeLimitMinutes(setObj.timeLimitMinutes);
+                const resultRecord = {
+                    resultKind: setObj.setType === "mock" ? "mock" : "practice",
+                    module: setObj.setType === "mock" ? this.normalizeMockModule(setObj.module) : "",
+                    examId: setObj.mockExamId || setObj.id,
+                    examCode: setObj.serialNumber || setObj.mockCode || "",
+                    examName: setObj.name || "Practice Set",
+                    practiceSetId: setObj.id,
+                    timeLimitMinutes: limitMin,
+                    elapsedSeconds: opts.elapsedSeconds || null,
+                    autoSubmitted: false,
+                    totalCount: items.length,
+                    correctCount,
+                    wrongCount,
+                    unansweredCount,
+                    submittedAt,
+                    items
+                };
+
+                const questionsById = new Map();
+                qIds.forEach((qid) => {
+                    const q = qById.get(qid);
+                    if (q) questionsById.set(qid, q);
                 });
 
-                // Recent Attempts
-                const recentEl = this.q(".recent-history-list");
-                const recent = [...this.state.attempts].slice(-8).reverse();
-                if (recent.length === 0) {
-                    recentEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-5">No ${this.def.shortTitle} questions completed yet.</p>`;
+                return { result: resultRecord, questionsById };
+            }
+
+            async openCompletedSetSummary(entry) {
+                if (this.state.activeMockSession || this.state.activeSetId) {
+                    showToast(`[${this.def.shortTitle}] Please finish or exit your current set before reviewing past summaries.`, "info");
                     return;
                 }
-                recentEl.innerHTML = "";
-                recent.forEach((att) => {
-                    const countedOk = isAttemptCountedCorrect(att);
-                    const ansType = att.answerType ? normalizeAnswerType(att.answerType) : (att.correctIndex === null ? "fill_in" : "mcq");
-                    const ansTag = this.def.showAnswerTypeBadge
-                        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${ANSWER_TYPE_META[ansType].badge}">${ansType === "fill_in" ? "✍️" : "☑️"}</span>`
+                stopExplanationSpeech();
+                closeExplanationPopup();
+                this.state.activeReviewState = null;
+
+                if (entry.isMock && entry.mockResultId) {
+                    await this.reopenSavedMockResult(entry.mockResultId);
+                } else if (entry.setObj) {
+                    if (entry.isMock) {
+                        const qIds = Array.isArray(entry.setObj.questionIds) ? entry.setObj.questionIds : [];
+                        await this.fetchMockQuestionsByIds(qIds);
+                    }
+                    this.state.activeMockResultView = this.buildPracticeSetResultView(entry.setObj);
+                    this.renderStats();
+                    this.renderWorkspace();
+                }
+                const resultCard = this.q(".mock-exam-result-card");
+                if (resultCard) {
+                    resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            renderStats() {
+                const setAccEl = this.q(".set-accuracy-list");
+                const setAccCountEl = this.q(".set-accuracy-count");
+                if (!setAccEl || !setAccCountEl) return;
+
+                const completedEntries = [];
+                const representedMockResultIds = new Set();
+
+                (this.state.practiceSets || []).forEach((setObj) => {
+                    if (setObj.status === "cancelled") return;
+                    const isMockSet = setObj.setType === "mock";
+                    const summary = this.getSetProgressSummary(setObj);
+                    const matchedMockRes = isMockSet
+                        ? (this.state.mockResults || []).find((r) => r.practiceSetId === setObj.id)
+                            || (setObj.status === "completed"
+                                ? (this.state.mockResults || []).find((r) => r.examId && r.examId === setObj.mockExamId)
+                                : null)
+                        : null;
+
+                    const isDone = isMockSet
+                        ? (setObj.status === "completed" || Boolean(matchedMockRes))
+                        : summary.isCompleted;
+                    if (!isDone) return;
+
+                    if (matchedMockRes) representedMockResultIds.add(matchedMockRes.id);
+
+                    const totalCount = matchedMockRes ? matchedMockRes.totalCount : summary.totalCount;
+                    const correctCount = matchedMockRes ? matchedMockRes.correctCount : summary.correctCount;
+                    const wrongCount = matchedMockRes ? matchedMockRes.wrongCount : summary.wrongCount;
+                    const accuracy = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : null;
+                    const completedAt = matchedMockRes?.submittedAt || setObj.completedAt || summary.latestTimestamp || setObj.createdAt || 0;
+
+                    completedEntries.push({
+                        key: `set_${setObj.id}`,
+                        isMock: isMockSet,
+                        setObj,
+                        mockResultId: matchedMockRes?.id || null,
+                        serialNumber: setObj.serialNumber || matchedMockRes?.examCode || "--",
+                        name: setObj.name || matchedMockRes?.examName || "Practice Set",
+                        timeLimitMinutes: normalizeTimeLimitMinutes(setObj.timeLimitMinutes || matchedMockRes?.timeLimitMinutes),
+                        totalCount,
+                        correctCount,
+                        wrongCount,
+                        accuracy,
+                        completedAt
+                    });
+                });
+
+                // Include standalone historical mock results whose practice set was later deleted
+                (this.state.mockResults || []).forEach((res) => {
+                    if (representedMockResultIds.has(res.id)) return;
+                    const totalCount = Number(res.totalCount) || (res.items || []).length;
+                    const correctCount = Number(res.correctCount) || 0;
+                    const wrongCount = Number(res.wrongCount) || Math.max(0, totalCount - correctCount);
+                    const accuracy = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : null;
+                    completedEntries.push({
+                        key: `mr_${res.id}`,
+                        isMock: true,
+                        setObj: null,
+                        mockResultId: res.id,
+                        serialNumber: res.examCode || "--",
+                        name: res.examName || "Mock Exam",
+                        timeLimitMinutes: normalizeTimeLimitMinutes(res.timeLimitMinutes),
+                        totalCount,
+                        correctCount,
+                        wrongCount,
+                        accuracy,
+                        completedAt: res.submittedAt || 0
+                    });
+                });
+
+                completedEntries.sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+
+                setAccCountEl.textContent = `${completedEntries.length} completed`;
+
+                if (completedEntries.length === 0) {
+                    setAccEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-5">No completed ${this.def.shortTitle} practice sets yet. Finish a set above to view its full summary here.</p>`;
+                    return;
+                }
+
+                setAccEl.innerHTML = "";
+                completedEntries.forEach((entry) => {
+                    const acc = entry.accuracy;
+                    const barColor = acc === null
+                        ? "bg-slate-200"
+                        : acc >= 75
+                            ? "bg-emerald-500"
+                            : acc >= 50
+                                ? "bg-amber-500"
+                                : "bg-rose-500";
+                    const accTextColor = acc === null
+                        ? "text-slate-400"
+                        : acc >= 75
+                            ? "text-emerald-600"
+                            : acc >= 50
+                                ? "text-amber-600"
+                                : "text-rose-600";
+                    const timePill = entry.timeLimitMinutes
+                        ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 flex-shrink-0">⏱️ ${entry.timeLimitMinutes}m</span>`
+                        : `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-500 border border-slate-200 flex-shrink-0">🔓 Untimed</span>`;
+                    const dateStr = entry.completedAt
+                        ? new Date(entry.completedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
                         : "";
-                    const row = document.createElement("div");
-                    row.className = "flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 text-xs";
-                    row.innerHTML = `
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                ${ansTag}
-                                <span class="font-semibold text-slate-800 truncate att-title"></span>
+
+                    const isCurrentlyViewing = Boolean(
+                        this.state.activeMockResultView?.result && (
+                            (entry.mockResultId && this.state.activeMockResultView.result.id === entry.mockResultId) ||
+                            (entry.setObj && this.state.activeMockResultView.result.practiceSetId === entry.setObj.id)
+                        )
+                    );
+
+                    const item = document.createElement("button");
+                    item.type = "button";
+                    item.className = `w-full text-left rounded-xl border p-3 space-y-2 transition-all cursor-pointer ${
+                        isCurrentlyViewing
+                            ? "bg-indigo-50/70 border-indigo-400 ring-2 ring-indigo-100"
+                            : "bg-slate-50/90 border-slate-200/80 hover:border-indigo-300 hover:bg-white"
+                    }`;
+                    item.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-bold flex-shrink-0">${escapeHtml(entry.serialNumber)}</span>
+                                ${entry.isMock ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 flex-shrink-0">🏆 Mock</span>` : ""}
+                                <span class="text-xs sm:text-sm font-semibold text-slate-800 truncate set-acc-name"></span>
                             </div>
-                            <div class="text-[11px] text-slate-400 truncate mt-0.5">${att.setSerialNumber ? `[${escapeHtml(att.setSerialNumber)}] ` : ""}${escapeHtml(this.getTypeMeta(att.questionType).name)} · ${escapeHtml(att.category || "General")}</div>
+                            <div class="flex items-center gap-1.5 flex-shrink-0">
+                                ${timePill}
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200">📋 View Summary →</span>
+                            </div>
                         </div>
-                        <span class="px-2 py-0.5 rounded-full font-bold flex-shrink-0 ${
-                            countedOk ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
-                        }">
-                            ${countedOk ? "✓ Correct" : "✕ Missed"}
-                        </span>
+                        <div class="flex flex-wrap items-center justify-between text-[11px] gap-2">
+                            <span class="text-slate-500">
+                                ${entry.totalCount} questions · ✅ ${entry.correctCount} · ❌ ${entry.wrongCount}${dateStr ? ` · ${escapeHtml(dateStr)}` : ""}
+                            </span>
+                            <span class="font-bold ${accTextColor}">
+                                ${acc !== null ? `${acc}% (${entry.correctCount}/${entry.totalCount})` : "--%"}
+                            </span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${acc !== null ? Math.max(acc, 6) : 0}%"></div>
+                        </div>
                     `;
-                    row.querySelector(".att-title").textContent = att.questionTitle || att.questionId;
-                    recentEl.appendChild(row);
+                    item.querySelector(".set-acc-name").textContent = entry.name;
+                    item.addEventListener("click", () => this.openCompletedSetSummary(entry));
+                    setAccEl.appendChild(item);
                 });
             }
 
-            handleResetStudentProgress() {
-                openConfirmModal(
-                    `Reset ${this.def.shortTitle} Progress`,
-                    `Are you sure you want to clear your ${this.def.title} practice history and reset your current streak? (The other subject will not be affected.)`,
-                    async () => {
-                        try {
-                            if (useCloudDb && currentUser) {
-                                for (const att of this.state.attempts) {
-                                    await deleteDoc(doc(db, "artifacts", this.def.appId, "public", "data", "student_attempts", att.id));
+            // =================================================================
+            // UNIFIED MOCK EXAM HALL & RESULT ENGINE
+            // =================================================================
+            normalizeMockModule(raw) {
+                const s = String(raw || "").toLowerCase().replace(/\s+/g, "");
+                if (s === "module2" || s === "m2" || s === "2") return "module2";
+                return "module1";
+            }
+
+            async fetchMockQuestionsByIds(qIds) {
+                const unique = [...new Set((qIds || []).filter(Boolean))];
+                const missing = unique.filter((id) => !this.state.mockQuestionsMap.has(id));
+                if (missing.length > 0 && useCloudDb && currentUser) {
+                    const CONCURRENCY = 12;
+                    for (let i = 0; i < missing.length; i += CONCURRENCY) {
+                        const chunk = missing.slice(i, i + CONCURRENCY);
+                        await Promise.all(chunk.map(async (mqId) => {
+                            try {
+                                const snap = await getDoc(this.getMockQuestionDoc(mqId));
+                                if (snap.exists()) {
+                                    this.state.mockQuestionsMap.set(
+                                        mqId,
+                                        this.normalizeQuestion({ id: snap.id, ...snap.data(), _isMockQuestion: true })
+                                    );
                                 }
-                                for (const setId of Object.keys(this.state.setProgressMap || {})) {
-                                    try {
-                                        await deleteDoc(this.getSetProgressDoc(setId));
-                                    } catch {}
-                                }
+                            } catch (err) {
+                                console.warn(`[${this.def.key}] Mock question fetch failed:`, mqId, err);
                             }
-                            this.state.attempts = [];
-                            this.state.setProgressMap = {};
-                            this.state.activeSetId = null;
-                            this.state.currentQuestion = null;
-                            this.state.isAnswered = false;
-                            this.state.streak = 0;
-                            this.state.targetDifficulty = "medium";
-                            this.state.sequentialIndex = 0;
-                            writeLS(this.def.lsKeys.ATTEMPTS, []);
-                            writeLS(this.def.lsKeys.SET_PROGRESS, {});
-                            this.updateScopeAndStrategyUI();
-                            this.renderStats();
-                            this.renderWorkspace();
-                            showToast(`${this.def.shortTitle} practice progress has been reset.`, "success");
-                        } catch (err) {
-                            showToast("Reset failed: " + err.message, "error");
+                        }));
+                    }
+                }
+                return (qIds || []).map((id) => this.state.mockQuestionsMap.get(id)).filter(Boolean);
+            }
+
+            async startMockExamSession(examCfg) {
+                stopExplanationSpeech();
+                closeExplanationPopup();
+                this.stopActiveSetTimer();
+
+                const questions = await this.fetchMockQuestionsByIds(examCfg.questionIds || []);
+                if (questions.length === 0) {
+                    showToast("No questions available in this mock exam. Please check the admin portal.", "error");
+                    return;
+                }
+
+                const limitMin = normalizeTimeLimitMinutes(examCfg.timeLimitMinutes) || (this.def.key === "math" ? 35 : 32);
+                const now = Date.now();
+                const answersMap = {};
+                questions.forEach((q) => {
+                    answersMap[q.id] = { selectedIndex: null, fillInText: "" };
+                });
+
+                this.state.activeReviewState = null;
+                this.state.activeMockResultView = null;
+                this.state.activeSetId = null;
+                this.state.currentQuestion = null;
+                this.state.activeMockSession = {
+                    examId: examCfg.examId || "",
+                    practiceSetId: examCfg.practiceSetId || "",
+                    module: this.normalizeMockModule(examCfg.module),
+                    code: examCfg.code || "",
+                    name: examCfg.name || "SAT Mock Exam",
+                    timeLimitMinutes: limitMin,
+                    startedAt: now,
+                    deadlineAt: now + limitMin * 60 * 1000,
+                    questions,
+                    answersMap,
+                    currentIndex: 0,
+                    submitting: false
+                };
+
+                this.startMockHallCountdownTimer();
+                this.q(".teacher-message").textContent =
+                    `Mock Exam in progress (${limitMin} min). Navigate freely and edit any answer before clicking Submit. No hints or feedback during the exam.`;
+                this.renderWorkspace();
+            }
+
+            startMockHallCountdownTimer() {
+                if (this.state.activeSetTimerId) {
+                    clearInterval(this.state.activeSetTimerId);
+                    this.state.activeSetTimerId = null;
+                }
+                const tick = () => {
+                    const sess = this.state.activeMockSession;
+                    if (!sess || sess.submitting) return;
+                    const remSec = Math.max(0, Math.ceil((sess.deadlineAt - Date.now()) / 1000));
+                    const badge = this.q(".mh-timer-badge");
+                    if (badge) {
+                        badge.textContent = `⏱️ ${formatCountdownClock(remSec)}`;
+                        if (remSec <= 60) {
+                            badge.className = "mh-timer-badge px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold bg-rose-600 text-white animate-pulse";
+                        } else if (remSec <= 180) {
+                            badge.className = "mh-timer-badge px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold bg-amber-500 text-slate-950";
+                        } else {
+                            badge.className = "mh-timer-badge px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold bg-amber-400 text-slate-900";
                         }
                     }
+                    if (remSec <= 0) {
+                        clearInterval(this.state.activeSetTimerId);
+                        this.state.activeSetTimerId = null;
+                        showToast(`⏰ [${this.def.shortTitle}] Time's up! Auto-submitting mock exam...`, "info");
+                        this.submitMockExamSession(true);
+                    }
+                };
+                tick();
+                this.state.activeSetTimerId = setInterval(tick, 1000);
+            }
+
+            isMockQuestionAnswered(sess, q) {
+                const ans = sess?.answersMap?.[q.id];
+                if (!ans) return false;
+                const ansType = normalizeAnswerType(q.answerType, q.options);
+                if (ansType === "fill_in") return String(ans.fillInText || "").trim().length > 0;
+                return typeof ans.selectedIndex === "number" && ans.selectedIndex >= 0;
+            }
+
+            renderPassageWithImagesInto(passageEl, imgContainer, q) {
+                passageEl.innerHTML = "";
+                imgContainer.innerHTML = "";
+
+                const imageMap = {};
+                if (q.images && typeof q.images === "object") {
+                    Object.entries(q.images).forEach(([k, v]) => {
+                        const src = String(v || "").trim();
+                        if (src) imageMap[String(k)] = src;
+                    });
+                }
+                const legacyImg = String(q.image || "").trim();
+                if (legacyImg && !imageMap["1"]) imageMap["1"] = legacyImg;
+
+                const createZoomableFigure = (src, altText) => {
+                    const fig = document.createElement("div");
+                    fig.className = "my-3 flex flex-col items-center gap-1.5";
+                    fig.innerHTML = `
+                        <img src="" alt="" class="max-h-[340px] max-w-full rounded-xl border border-slate-200 bg-white p-2 shadow-xs object-contain cursor-zoom-in hover:border-indigo-400 transition-colors" />
+                        <span class="text-[11px] font-medium text-slate-400">🔍 Click image to enlarge</span>
+                    `;
+                    const img = fig.querySelector("img");
+                    img.src = src;
+                    img.alt = altText;
+                    img.addEventListener("click", () => {
+                        document.getElementById("image-lightbox-img").src = src;
+                        document.getElementById("image-lightbox-modal").classList.remove("hidden");
+                    });
+                    return fig;
+                };
+
+                const rawPassage = q.passage || "";
+                const usedKeys = new Set();
+                const tokenRegex = /\[\[IMG(?::([^\]]+))?\]\]/g;
+                let lastIdx = 0;
+                let match;
+                while ((match = tokenRegex.exec(rawPassage)) !== null) {
+                    if (match.index > lastIdx) appendFormattedText(passageEl, rawPassage.slice(lastIdx, match.index));
+                    const key = String(match[1] || "1").trim();
+                    const src = imageMap[key] || (key === "1" ? legacyImg : "");
+                    if (src) {
+                        usedKeys.add(key);
+                        passageEl.appendChild(createZoomableFigure(src, `Question Figure ${key}`));
+                    }
+                    lastIdx = tokenRegex.lastIndex;
+                }
+                if (lastIdx < rawPassage.length) appendFormattedText(passageEl, rawPassage.slice(lastIdx));
+
+                const unreferencedImgs = Object.entries(imageMap).filter(([k]) => !usedKeys.has(k));
+                if (unreferencedImgs.length > 0) {
+                    unreferencedImgs.forEach(([k, src]) => imgContainer.appendChild(createZoomableFigure(src, `Question Figure ${k}`)));
+                    imgContainer.classList.remove("hidden");
+                } else {
+                    imgContainer.classList.add("hidden");
+                }
+            }
+
+            renderMockExamHall() {
+                const sess = this.state.activeMockSession;
+                if (!sess) return;
+                const q = sess.questions[sess.currentIndex];
+                if (!q) return;
+
+                this.q(".mh-module-badge").textContent = sess.module === "module2" ? "Module 2" : "Module 1";
+                const mhCodeEl = this.q(".mh-code-badge");
+                if (mhCodeEl) {
+                    mhCodeEl.textContent = sess.code || "";
+                    mhCodeEl.classList.toggle("hidden", !sess.code);
+                }
+                this.q(".mh-exam-name").textContent = sess.name || "Mock Exam";
+
+                const answeredCount = sess.questions.filter((item) => this.isMockQuestionAnswered(sess, item)).length;
+                this.q(".mh-answered-progress").textContent =
+                    `Answered ${answeredCount} / ${sess.questions.length} (Navigate & edit freely before submit; no save & exit)`;
+
+                // Question Number Navigator Strip
+                const navEl = this.q(".mh-nav-strip");
+                navEl.innerHTML = "";
+                sess.questions.forEach((item, idx) => {
+                    const isCur = idx === sess.currentIndex;
+                    const isDone = this.isMockQuestionAnswered(sess, item);
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.textContent = String(idx + 1);
+                    btn.className = isCur
+                        ? "w-7 h-7 rounded-lg font-mono text-xs font-bold bg-amber-400 text-slate-950 ring-2 ring-white cursor-pointer"
+                        : isDone
+                            ? "w-7 h-7 rounded-lg font-mono text-xs font-bold bg-emerald-500 text-white hover:bg-emerald-400 cursor-pointer"
+                            : "w-7 h-7 rounded-lg font-mono text-xs font-semibold bg-white/15 text-slate-200 hover:bg-white/25 cursor-pointer";
+                    btn.addEventListener("click", () => {
+                        sess.currentIndex = idx;
+                        this.renderMockExamHall();
+                    });
+                    navEl.appendChild(btn);
+                });
+
+                this.q(".mh-q-index-badge").textContent = `Question ${sess.currentIndex + 1} / ${sess.questions.length}`;
+                const isCurAnswered = this.isMockQuestionAnswered(sess, q);
+                const statusBadge = this.q(".mh-q-status-badge");
+                statusBadge.textContent = isCurAnswered ? "✓ Answered" : "Unanswered";
+                statusBadge.className = isCurAnswered
+                    ? "mh-q-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700"
+                    : "mh-q-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500";
+
+                const ansType = normalizeAnswerType(q.answerType, q.options);
+                const ansTypeBadge = this.q(".mh-q-ans-type-badge");
+                if (this.def.showAnswerTypeBadge || ansType === "fill_in") {
+                    const aMeta = ANSWER_TYPE_META[ansType];
+                    ansTypeBadge.textContent = aMeta.shortLabel;
+                    ansTypeBadge.className = `mh-q-ans-type-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${aMeta.badge}`;
+                    ansTypeBadge.classList.remove("hidden");
+                } else {
+                    ansTypeBadge.classList.add("hidden");
+                }
+
+                this.renderPassageWithImagesInto(this.q(".mh-passage"), this.q(".mh-image-container"), q);
+                setFormattedText(this.q(".mh-stem"), q.question || "");
+
+                const optsEl = this.q(".mh-options-container");
+                const fillEl = this.q(".mh-fillin-container");
+                const fillInput = this.q(".mh-fillin-input");
+                const curAns = sess.answersMap[q.id] || { selectedIndex: null, fillInText: "" };
+
+                if (ansType === "fill_in") {
+                    optsEl.classList.add("hidden");
+                    optsEl.innerHTML = "";
+                    fillEl.classList.remove("hidden");
+                    fillInput.value = curAns.fillInText || "";
+                } else {
+                    fillEl.classList.add("hidden");
+                    optsEl.classList.remove("hidden");
+                    optsEl.innerHTML = "";
+                    const letters = ["A", "B", "C", "D"];
+                    const th = this.def.theme;
+                    (q.options || []).forEach((optText, idx) => {
+                        const isSel = curAns.selectedIndex === idx;
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = isSel
+                            ? `w-full text-left p-3 sm:p-3.5 rounded-xl border-2 transition-all flex items-start gap-3 cursor-pointer ${th.optionSelectedBorder} text-slate-900 shadow-xs`
+                            : `w-full text-left p-3 sm:p-3.5 rounded-xl border-2 transition-all flex items-start gap-3 cursor-pointer border-slate-200 ${th.optionHoverBorder} hover:bg-slate-50/70 text-slate-800`;
+                        btn.innerHTML = `
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 ${isSel ? th.optionSelectedBadge : "bg-slate-100 text-slate-700"}">${letters[idx]}</span>
+                            <span class="text-xs sm:text-sm leading-relaxed flex-1 mh-opt-lbl"></span>
+                        `;
+                        setFormattedText(btn.querySelector(".mh-opt-lbl"), optText);
+                        btn.addEventListener("click", () => {
+                            sess.answersMap[q.id].selectedIndex = idx;
+                            this.renderMockExamHall();
+                        });
+                        optsEl.appendChild(btn);
+                    });
+                }
+
+                this.q(".btn-mh-prev").disabled = sess.currentIndex <= 0;
+                this.q(".btn-mh-next").disabled = sess.currentIndex >= sess.questions.length - 1;
+            }
+
+            navigateMockQuestion(delta) {
+                const sess = this.state.activeMockSession;
+                if (!sess) return;
+                const next = sess.currentIndex + delta;
+                if (next < 0 || next >= sess.questions.length) return;
+                sess.currentIndex = next;
+                this.renderMockExamHall();
+            }
+
+            recordMockFillInDraft(val) {
+                const sess = this.state.activeMockSession;
+                if (!sess) return;
+                const q = sess.questions[sess.currentIndex];
+                if (!q) return;
+                if (!sess.answersMap[q.id]) sess.answersMap[q.id] = { selectedIndex: null, fillInText: "" };
+                sess.answersMap[q.id].fillInText = String(val ?? "");
+                const answeredCount = sess.questions.filter((item) => this.isMockQuestionAnswered(sess, item)).length;
+                this.q(".mh-answered-progress").textContent =
+                    `Answered ${answeredCount} / ${sess.questions.length} (Navigate & edit freely before submit; no save & exit)`;
+                const isDone = this.isMockQuestionAnswered(sess, q);
+                const statusBadge = this.q(".mh-q-status-badge");
+                statusBadge.textContent = isDone ? "✓ Answered" : "Unanswered";
+                statusBadge.className = isDone
+                    ? "mh-q-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700"
+                    : "mh-q-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500";
+            }
+
+            confirmSubmitMockExam() {
+                const sess = this.state.activeMockSession;
+                if (!sess || sess.submitting) return;
+                const unanswered = sess.questions.filter((q) => !this.isMockQuestionAnswered(sess, q)).length;
+                const msg = unanswered > 0
+                    ? `You still have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Submit the mock exam now to view full right/wrong results and explanations?`
+                    : `All ${sess.questions.length} questions answered! Submit the mock exam now to view full right/wrong results and explanations?`;
+                openConfirmModal("Submit Mock Exam", msg, () => this.submitMockExamSession(false), {
+                    okText: "✅ Confirm Submit",
+                    okClass: "px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer",
+                    cancelText: "Keep Reviewing"
+                });
+            }
+
+            confirmCancelMockExam() {
+                const sess = this.state.activeMockSession;
+                if (!sess || sess.submitting) return;
+                openConfirmModal(
+                    "Cancel Mock Exam?",
+                    `This mock exam "${sess.name}" is timed and cannot be saved to resume later. If you cancel now, it will disappear from your list and a cancellation record will be sent to your instructor.`,
+                    () => this.executeCancelMockExam(),
+                    {
+                        okText: "✖ Confirm Cancel",
+                        okClass: "px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer",
+                        cancelText: "Keep Working"
+                    }
                 );
+            }
+
+            async executeCancelMockExam() {
+                const sess = this.state.activeMockSession;
+                if (!sess) return;
+                const nowTs = Date.now();
+                const elapsedSec = Math.max(1, Math.round((nowTs - sess.startedAt) / 1000));
+                const answeredCount = sess.questions.filter((q) => this.isMockQuestionAnswered(sess, q)).length;
+                const curQ = sess.questions[sess.currentIndex];
+
+                this.stopActiveSetTimer();
+
+                const cancelLog = {
+                    sourceKind: "mock",
+                    mockExamId: sess.examId,
+                    setId: sess.practiceSetId || sess.examId,
+                    setSerialNumber: sess.code || "",
+                    setName: sess.name || "Mock Exam",
+                    module: sess.module,
+                    timeLimitMinutes: sess.timeLimitMinutes,
+                    completedCount: answeredCount,
+                    totalCount: sess.questions.length,
+                    correctCount: 0,
+                    remainingCount: Math.max(0, sess.questions.length - answeredCount),
+                    elapsedSeconds: elapsedSec,
+                    currentQuestionId: curQ?.id || "",
+                    currentQuestionTitle: curQ?.title || "",
+                    cancelledAt: nowTs,
+                    reason: "student_cancelled_mock"
+                };
+
+                const cancelPatch = {
+                    status: "cancelled",
+                    cancelledAt: nowTs,
+                    cancelledReason: "student_cancelled_mock",
+                    cancelledElapsedSeconds: elapsedSec,
+                    cancelledCompletedCount: answeredCount,
+                    cancelledTotalCount: sess.questions.length,
+                    cancelledCorrectCount: 0,
+                    cancelledRemainingCount: Math.max(0, sess.questions.length - answeredCount),
+                    cancelledOnQuestionId: curQ?.id || "",
+                    cancelledOnQuestionTitle: curQ?.title || ""
+                };
+
+                if (sess.practiceSetId) {
+                    const pIdx = this.state.practiceSets.findIndex((s) => s.id === sess.practiceSetId);
+                    if (pIdx >= 0) {
+                        this.state.practiceSets[pIdx] = { ...this.state.practiceSets[pIdx], ...cancelPatch };
+                        writeLS(this.def.lsKeys.PRACTICE_SETS, this.state.practiceSets);
+                    }
+                }
+                const localCancels = readLS(this.def.lsKeys.SET_CANCELLATIONS, []);
+                const nextCancels = Array.isArray(localCancels) ? localCancels : [];
+                nextCancels.push({ id: "cancel_mock_" + nowTs, ...cancelLog });
+                writeLS(this.def.lsKeys.SET_CANCELLATIONS, nextCancels);
+
+                if (useCloudDb && currentUser) {
+                    try {
+                        await addDoc(this.getSetCancellationsCol(), cancelLog);
+                    } catch (err) {
+                        console.warn("Mock cancellation log write failed:", err);
+                    }
+                    if (sess.practiceSetId) {
+                        try {
+                            await setDoc(this.getPracticeSetDoc(sess.practiceSetId), cancelPatch, { merge: true });
+                        } catch (err) {
+                            console.warn("Mock set cancel status update failed:", err);
+                        }
+                    }
+                }
+
+                this.state.activeMockSession = null;
+                this.renderStats();
+                this.renderWorkspace();
+                showToast(`🚫 [${this.def.shortTitle}] Mock exam "${sess.name}" cancelled. Instructor notified.`, "info");
+            }
+
+            async submitMockExamSession(autoSubmitted = false) {
+                const sess = this.state.activeMockSession;
+                if (!sess || sess.submitting) return;
+                sess.submitting = true;
+                this.stopActiveSetTimer();
+
+                const nowTs = Date.now();
+                const elapsedSec = Math.max(1, Math.round((nowTs - sess.startedAt) / 1000));
+                const letters = ["A", "B", "C", "D"];
+
+                let correctCount = 0;
+                let wrongCount = 0;
+                let unansweredCount = 0;
+
+                const items = sess.questions.map((q, idx) => {
+                    const ans = sess.answersMap[q.id] || { selectedIndex: null, fillInText: "" };
+                    const ansType = normalizeAnswerType(q.answerType, q.options);
+                    let isCorrect = false;
+                    let userAnswerDisplay = "Unanswered";
+                    const correctAnswerDisplay = formatCorrectAnswerLabel(q);
+
+                    if (ansType === "fill_in") {
+                        const txt = String(ans.fillInText || "").trim();
+                        if (!txt) {
+                            unansweredCount++;
+                        } else {
+                            userAnswerDisplay = txt;
+                            isCorrect = isFillInAnswerMatch(txt, q.correctAnswer, q.acceptedAnswers);
+                        }
+                    } else {
+                        if (typeof ans.selectedIndex !== "number" || ans.selectedIndex < 0) {
+                            unansweredCount++;
+                        } else {
+                            userAnswerDisplay = letters[ans.selectedIndex] || "?";
+                            isCorrect = ans.selectedIndex === q.correctIndex;
+                        }
+                    }
+
+                    if (isCorrect) correctCount++;
+                    else wrongCount++;
+
+                    return {
+                        order: idx + 1,
+                        questionId: q.id,
+                        title: q.title || `Question ${idx + 1}`,
+                        questionType: q.questionType || this.def.defaultTypeId,
+                        category: q.category || "General",
+                        difficulty: q.difficulty || "medium",
+                        answerType: ansType,
+                        selectedIndex: ansType === "mcq" ? ans.selectedIndex : null,
+                        submittedAnswer: ansType === "fill_in" ? String(ans.fillInText || "").trim() : "",
+                        userAnswerDisplay,
+                        correctIndex: ansType === "mcq" ? q.correctIndex : null,
+                        correctAnswer: ansType === "fill_in" ? (q.correctAnswer || "") : "",
+                        correctAnswerDisplay,
+                        isCorrect
+                    };
+                });
+
+                const resultRecord = {
+                    resultKind: "mock",
+                    module: sess.module,
+                    examId: sess.examId,
+                    examCode: sess.code,
+                    examName: sess.name,
+                    practiceSetId: sess.practiceSetId || "",
+                    timeLimitMinutes: sess.timeLimitMinutes,
+                    elapsedSeconds: elapsedSec,
+                    autoSubmitted: Boolean(autoSubmitted),
+                    totalCount: items.length,
+                    correctCount,
+                    wrongCount,
+                    unansweredCount,
+                    submittedAt: nowTs,
+                    items
+                };
+
+                let savedResultId = "mr_" + nowTs;
+                if (useCloudDb && currentUser) {
+                    try {
+                        const ref = await addDoc(this.getMockResultsCol(), resultRecord);
+                        savedResultId = ref.id;
+                    } catch (err) {
+                        console.warn("Save mock result failed:", err);
+                    }
+                    try {
+                        const batch = writeBatch(db);
+                        items.forEach((it, idx) => {
+                            const attRef = doc(this.getAttemptsCol());
+                            batch.set(attRef, {
+                                sourceKind: "mock",
+                                examId: sess.examId,
+                                setId: sess.practiceSetId || sess.examId,
+                                setSerialNumber: sess.code || "",
+                                setName: sess.name || "",
+                                questionId: it.questionId,
+                                questionTitle: it.title,
+                                questionType: it.questionType,
+                                answerType: it.answerType,
+                                category: it.category,
+                                difficulty: it.difficulty,
+                                isCorrect: Boolean(it.isCorrect),
+                                attemptsUsed: 1,
+                                selectedIndex: it.selectedIndex,
+                                selectedIndices: it.selectedIndex !== null ? [it.selectedIndex] : [],
+                                correctIndex: it.correctIndex,
+                                submittedAnswer: it.submittedAnswer,
+                                submittedAnswers: it.submittedAnswer ? [it.submittedAnswer] : [],
+                                correctAnswer: it.correctAnswer,
+                                timestamp: nowTs + idx
+                            });
+                        });
+                        await batch.commit();
+                    } catch (err) {
+                        console.warn("Mock batch attempts write failed:", err);
+                    }
+                    if (sess.practiceSetId) {
+                        try {
+                            await setDoc(this.getPracticeSetDoc(sess.practiceSetId), {
+                                status: "completed",
+                                completedAt: nowTs
+                            }, { merge: true });
+                        } catch (err) {
+                            console.warn("Mock set completion update failed:", err);
+                        }
+                    }
+                } else {
+                    this.state.mockResults = [{ id: savedResultId, ...resultRecord }, ...(this.state.mockResults || [])];
+                    writeLS(this.def.lsKeys.MOCK_RESULTS, this.state.mockResults);
+                    items.forEach((it, idx) => {
+                        this.state.attempts.push({
+                            id: `att_mock_${nowTs}_${idx}`,
+                            sourceKind: "mock",
+                            examId: sess.examId,
+                            setId: sess.practiceSetId || sess.examId,
+                            setSerialNumber: sess.code || "",
+                            setName: sess.name || "",
+                            questionId: it.questionId,
+                            questionTitle: it.title,
+                            questionType: it.questionType,
+                            answerType: it.answerType,
+                            category: it.category,
+                            difficulty: it.difficulty,
+                            isCorrect: Boolean(it.isCorrect),
+                            attemptsUsed: 1,
+                            selectedIndex: it.selectedIndex,
+                            selectedIndices: it.selectedIndex !== null ? [it.selectedIndex] : [],
+                            correctIndex: it.correctIndex,
+                            submittedAnswer: it.submittedAnswer,
+                            submittedAnswers: it.submittedAnswer ? [it.submittedAnswer] : [],
+                            correctAnswer: it.correctAnswer,
+                            timestamp: nowTs + idx
+                        });
+                    });
+                    writeLS(this.def.lsKeys.ATTEMPTS, this.state.attempts);
+                    if (sess.practiceSetId) {
+                        const pIdx = this.state.practiceSets.findIndex((s) => s.id === sess.practiceSetId);
+                        if (pIdx >= 0) {
+                            this.state.practiceSets[pIdx].status = "completed";
+                            this.state.practiceSets[pIdx].completedAt = nowTs;
+                            writeLS(this.def.lsKeys.PRACTICE_SETS, this.state.practiceSets);
+                        }
+                    }
+                }
+
+                const questionsById = new Map(sess.questions.map((q) => [q.id, q]));
+                this.state.activeMockSession = null;
+                this.state.activeReviewState = null;
+                this.state.activeMockResultView = {
+                    result: { id: savedResultId, ...resultRecord },
+                    questionsById
+                };
+                this.renderStats();
+                this.renderWorkspace();
+            }
+
+            async reopenSavedMockResult(resultId) {
+                const rec = (this.state.mockResults || []).find((r) => r.id === resultId);
+                if (!rec) {
+                    showToast("Mock exam result record not found.", "error");
+                    return;
+                }
+                const qIds = (rec.items || []).map((i) => i.questionId).filter(Boolean);
+                const fetched = await this.fetchMockQuestionsByIds(qIds);
+                const qMap = new Map(fetched.map((q) => [q.id, q]));
+                this.state.activeMockResultView = { result: { resultKind: "mock", ...rec }, questionsById: qMap };
+                this.renderStats();
+                this.renderWorkspace();
+            }
+
+            renderMockExamResultView() {
+                const view = this.state.activeMockResultView;
+                if (!view || !view.result) return;
+                const rec = view.result;
+                const qMap = view.questionsById || new Map();
+                const isMock = rec.resultKind !== "practice";
+
+                const typeBadgeEl = this.q(".mr-type-badge");
+                if (typeBadgeEl) {
+                    if (isMock) {
+                        typeBadgeEl.textContent = "🏆 Mock Result";
+                        typeBadgeEl.className = "mr-type-badge px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950";
+                    } else {
+                        typeBadgeEl.textContent = "📋 Set Summary";
+                        typeBadgeEl.className = `mr-type-badge px-2 py-0.5 rounded-md text-[11px] font-bold text-white ${this.def.theme.serialBg}`;
+                    }
+                }
+
+                const modBadgeEl = this.q(".mr-module-badge");
+                if (modBadgeEl) {
+                    if (isMock) {
+                        modBadgeEl.textContent = rec.module === "module2" ? "Module 2" : "Module 1";
+                        modBadgeEl.className = "mr-module-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-violet-800";
+                    } else if (rec.timeLimitMinutes) {
+                        modBadgeEl.textContent = `⏱️ ${rec.timeLimitMinutes} min`;
+                        modBadgeEl.className = "mr-module-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800";
+                    } else {
+                        modBadgeEl.textContent = "🔓 Untimed";
+                        modBadgeEl.className = "mr-module-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600";
+                    }
+                }
+
+                const mrCodeEl = this.q(".mr-code-badge");
+                if (mrCodeEl) {
+                    mrCodeEl.textContent = rec.examCode || "";
+                    mrCodeEl.classList.toggle("hidden", !rec.examCode);
+                }
+                this.q(".mr-exam-name").textContent = rec.examName || (isMock ? "Mock Exam" : "Practice Set");
+
+                const total = rec.totalCount || (rec.items || []).length;
+                const accPct = total > 0 ? Math.round(((rec.correctCount || 0) / total) * 100) : null;
+                if (isMock) {
+                    this.q(".mr-meta-summary").textContent =
+                        `Time used: ${formatCountdownClock(rec.elapsedSeconds || 0)} (Limit: ${rec.timeLimitMinutes || "--"} min) · ${total} questions${rec.autoSubmitted ? " · ⏰ Auto-submitted on timeout" : ""}`;
+                } else {
+                    const metaParts = [];
+                    if (accPct !== null) metaParts.push(`Accuracy: ${accPct}% (${rec.correctCount}/${total})`);
+                    metaParts.push(`${total} questions`);
+                    if (rec.elapsedSeconds) {
+                        metaParts.push(`Time used: ${formatCountdownClock(rec.elapsedSeconds)}${rec.timeLimitMinutes ? ` (Limit: ${rec.timeLimitMinutes} min)` : ""}`);
+                    }
+                    if (rec.submittedAt) {
+                        const dtStr = new Date(rec.submittedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+                        metaParts.push(`Completed ${dtStr}`);
+                    }
+                    this.q(".mr-meta-summary").textContent = metaParts.join(" · ");
+                }
+
+                this.q(".mr-correct-badge").textContent = `✅ Correct ${rec.correctCount}`;
+                this.q(".mr-wrong-badge").textContent = `❌ Missed ${rec.wrongCount}`;
+
+                const actionTitleEl = this.q(".mr-action-title");
+                if (actionTitleEl) {
+                    actionTitleEl.textContent = isMock ? "✅ Mock Exam Submitted" : "✅ Practice Set Completed";
+                }
+                const listHeadingEl = this.q(".mr-list-heading");
+                if (listHeadingEl) {
+                    listHeadingEl.textContent = isMock
+                        ? "📋 Full Question-by-Question Review (No Score)"
+                        : "📋 Full Question-by-Question Review";
+                }
+
+                this.q(".teacher-message").textContent = isMock
+                    ? `Mock Exam submitted! Review all ${total} questions below (${rec.correctCount} correct, ${rec.wrongCount} missed) and listen to any explanation.`
+                    : `Practice set completed! Review all ${total} questions below (${rec.correctCount} correct, ${rec.wrongCount} missed) and listen to any explanation.`;
+
+                const listEl = this.q(".mr-questions-list");
+                listEl.innerHTML = "";
+                (rec.items || []).forEach((it, idx) => {
+                    const qObj = qMap.get(it.questionId)
+                        || (isMock
+                            ? this.state.mockQuestionsMap?.get(it.questionId)
+                            : this.state.questions.find((q) => q.id === it.questionId))
+                        || null;
+                    const row = document.createElement("div");
+                    row.className = `flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-3 rounded-xl border text-xs ${
+                        it.isCorrect ? "bg-emerald-50/35 border-emerald-200/80" : "bg-rose-50/45 border-rose-200"
+                    }`;
+                    row.innerHTML = `
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-bold bg-slate-900 text-white">Q${it.order || idx + 1}</span>
+                                <span class="px-2 py-0.5 rounded-full font-bold ${it.isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${it.isCorrect ? "✅ Correct" : "❌ Missed"}</span>
+                                <span class="font-bold text-slate-900 truncate mr-it-title"></span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                                <span class="truncate mr-it-cat"></span>
+                                <span>·</span>
+                                <span>Your answer: <strong class="font-mono ${it.isCorrect ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(it.userAnswerDisplay || "Unanswered")}</strong></span>
+                                <span>vs</span>
+                                <span>Correct: <strong class="font-mono text-slate-900">${escapeHtml(it.correctAnswerDisplay || "--")}</strong></span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-mr-explain px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 shadow-xs cursor-pointer flex-shrink-0">
+                            📝 Review Question
+                        </button>
+                    `;
+                    row.querySelector(".mr-it-title").textContent = it.title || `Question ${idx + 1}`;
+                    row.querySelector(".mr-it-cat").textContent = it.category || "General";
+                    row.querySelector(".btn-mr-explain").addEventListener("click", () => {
+                        this.openSummaryQuestionReviewAt(idx);
+                    });
+                    listEl.appendChild(row);
+                });
+            }
+
+            resolvePreviousAttemptForReview(it, q) {
+                const letters = ["A", "B", "C", "D"];
+                const ansType = normalizeAnswerType(it?.answerType || q?.answerType, q?.options);
+
+                if (ansType === "fill_in") {
+                    let tries = [];
+                    if (Array.isArray(it?.submittedAnswers) && it.submittedAnswers.length > 0) {
+                        tries = it.submittedAnswers.map((v) => String(v ?? "").trim()).filter(Boolean);
+                    } else if (String(it?.submittedAnswer || "").trim()) {
+                        tries = [String(it.submittedAnswer).trim()];
+                    } else if (it?.userAnswerDisplay && it.userAnswerDisplay !== "Unanswered" && it.userAnswerDisplay !== "未作答") {
+                        tries = String(it.userAnswerDisplay).split(/\s*→\s*/).map((s) => s.trim()).filter(Boolean);
+                    }
+                    const finalVal = tries.length > 0 ? tries[tries.length - 1] : "";
+                    const isUnanswered = tries.length === 0;
+                    const finalMatched = !isUnanswered && (
+                        typeof it?.finalCorrect === "boolean"
+                            ? it.finalCorrect
+                            : isFillInAnswerMatch(finalVal, q?.correctAnswer, q?.acceptedAnswers)
+                    );
+                    const attemptsUsed = Number(it?.attemptsUsed) || Math.max(1, tries.length);
+                    return {
+                        ansType: "fill_in",
+                        selectedIndices: [],
+                        submittedAnswers: tries,
+                        finalFillInText: finalVal,
+                        isUnanswered,
+                        countedCorrect: Boolean(it?.isCorrect),
+                        finalMatched,
+                        attemptsUsed
+                    };
+                }
+
+                let indices = [];
+                if (Array.isArray(it?.selectedIndices) && it.selectedIndices.length > 0) {
+                    indices = it.selectedIndices.filter((i) => typeof i === "number" && i >= 0 && i < 4);
+                } else if (typeof it?.selectedIndex === "number" && it.selectedIndex >= 0 && it.selectedIndex < 4) {
+                    indices = [it.selectedIndex];
+                } else if (it?.userAnswerDisplay && it.userAnswerDisplay !== "Unanswered" && it.userAnswerDisplay !== "未作答") {
+                    String(it.userAnswerDisplay).split(/\s*→\s*/).forEach((tok) => {
+                        const idx = letters.indexOf(tok.trim().toUpperCase());
+                        if (idx >= 0) indices.push(idx);
+                    });
+                }
+
+                const isUnanswered = indices.length === 0;
+                const finalIdx = indices.length > 0 ? indices[indices.length - 1] : null;
+                const finalMatched = finalIdx !== null && finalIdx === q?.correctIndex;
+                const attemptsUsed = Number(it?.attemptsUsed) || Math.max(1, indices.length);
+
+                return {
+                    ansType: "mcq",
+                    selectedIndices: indices,
+                    submittedAnswers: [],
+                    finalFillInText: "",
+                    isUnanswered,
+                    countedCorrect: Boolean(it?.isCorrect),
+                    finalMatched,
+                    attemptsUsed
+                };
+            }
+
+            async openSummaryQuestionReviewAt(idx) {
+                const view = this.state.activeMockResultView;
+                if (!view || !view.result) return;
+                const items = view.result.items || [];
+                if (idx < 0 || idx >= items.length) return;
+
+                stopExplanationSpeech();
+                closeExplanationPopup();
+
+                const it = items[idx];
+                const isMock = view.result.resultKind !== "practice";
+                const qMap = view.questionsById || new Map();
+
+                let targetQ = qMap.get(it.questionId)
+                    || (isMock
+                        ? this.state.mockQuestionsMap?.get(it.questionId)
+                        : this.state.questions.find((q) => q.id === it.questionId))
+                    || null;
+
+                if (!targetQ && it.questionId && isMock) {
+                    const fetched = await this.fetchMockQuestionsByIds([it.questionId]);
+                    targetQ = fetched[0] || null;
+                }
+
+                if (!targetQ) {
+                    showToast("Full question data for this item is unavailable (it may have been deleted).", "error");
+                    return;
+                }
+
+                qMap.set(targetQ.id, targetQ);
+
+                this.state.activeReviewState = {
+                    index: idx,
+                    question: targetQ,
+                    item: it,
+                    isMock,
+                    showExplanation: true,
+                    showHint: false
+                };
+
+                this.renderWorkspace();
+                const reviewCard = this.q(".summary-review-question-card");
+                if (reviewCard) {
+                    reviewCard.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            navigateSummaryReviewQuestion(delta) {
+                const rev = this.state.activeReviewState;
+                if (!rev) return;
+                this.openSummaryQuestionReviewAt(rev.index + delta);
+            }
+
+            openSummaryReviewAudioPopup() {
+                const rev = this.state.activeReviewState;
+                if (!rev || !rev.question) return;
+                if (!rev.showExplanation) {
+                    rev.showExplanation = true;
+                    this.renderSummaryQuestionReview();
+                }
+                const qPayload = rev.isMock ? { ...rev.question, _isMockQuestion: true } : rev.question;
+                const correctDisplay = rev.item?.correctAnswerDisplay || formatCorrectAnswerLabel(rev.question);
+                openExplanationPopup(this.def, qPayload, correctDisplay);
+            }
+
+            renderSummaryQuestionReview() {
+                const view = this.state.activeMockResultView;
+                const rev = this.state.activeReviewState;
+                if (!view || !view.result || !rev || !rev.question) return;
+
+                const rec = view.result;
+                const items = rec.items || [];
+                const q = rev.question;
+                const it = rev.item || items[rev.index] || {};
+                const prev = this.resolvePreviousAttemptForReview(it, q);
+                const correctDisplay = it.correctAnswerDisplay || formatCorrectAnswerLabel(q);
+                const solvedOnFirstTry = prev.countedCorrect;
+                const recoveredOnSecondTry = !solvedOnFirstTry && prev.finalMatched && prev.attemptsUsed >= 2;
+
+                // Top Bar
+                this.q(".sr-q-order-badge").textContent = `Q${it.order || rev.index + 1} / ${items.length}`;
+                this.q(".sr-set-label").textContent = `${rec.examCode ? `[${rec.examCode}] ` : ""}${rec.examName || ""}`;
+                this.q(".btn-sr-prev").disabled = rev.index <= 0;
+                this.q(".btn-sr-next").disabled = rev.index >= items.length - 1;
+
+                const prevStatusEl = this.q(".sr-prev-status-badge");
+                if (solvedOnFirstTry) {
+                    prevStatusEl.textContent = "✅ Correct";
+                    prevStatusEl.className = "sr-prev-status-badge px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700";
+                } else if (prev.isUnanswered) {
+                    prevStatusEl.textContent = "⚪ Unanswered";
+                    prevStatusEl.className = "sr-prev-status-badge px-2 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700";
+                } else if (recoveredOnSecondTry) {
+                    prevStatusEl.textContent = "⚠️ 2nd Try (Counted as Missed)";
+                    prevStatusEl.className = "sr-prev-status-badge px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800";
+                } else {
+                    prevStatusEl.textContent = "❌ Missed";
+                    prevStatusEl.className = "sr-prev-status-badge px-2 py-0.5 rounded-full font-bold bg-rose-100 text-rose-700";
+                }
+
+                const prevAnsInfoEl = this.q(".sr-prev-answer-info");
+                prevAnsInfoEl.innerHTML = `Your answer: <strong class="font-mono ${solvedOnFirstTry ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(it.userAnswerDisplay || "Unanswered")}</strong> · Correct: <strong class="font-mono text-slate-900">${escapeHtml(correctDisplay)}</strong>`;
+
+                this.q(".teacher-message").textContent = solvedOnFirstTry
+                    ? `Reviewing Q${it.order || rev.index + 1} of ${items.length} — You answered this correctly! Review the explanation or click Listen & Explain anytime.`
+                    : `Reviewing Q${it.order || rev.index + 1} of ${items.length} — Your submitted answer is shown below (locked). Review the official explanation and listen to the audio breakdown.`;
+
+                // Metadata Badges
+                const groupBadge = this.q(".sr-group-badge");
+                const gLabel = String(q.groupNumber || "").trim();
+                if (gLabel) {
+                    groupBadge.textContent = `Group ${gLabel}`;
+                    groupBadge.classList.remove("hidden");
+                } else {
+                    groupBadge.classList.add("hidden");
+                }
+
+                const ansTypeBadge = this.q(".sr-answer-type-badge");
+                if (this.def.showAnswerTypeBadge || prev.ansType === "fill_in") {
+                    const aMeta = ANSWER_TYPE_META[prev.ansType];
+                    ansTypeBadge.textContent = aMeta.shortLabel;
+                    ansTypeBadge.className = `sr-answer-type-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${aMeta.badge}`;
+                    ansTypeBadge.classList.remove("hidden");
+                } else {
+                    ansTypeBadge.classList.add("hidden");
+                }
+
+                const tMeta = this.getTypeMeta(q.questionType || this.def.defaultTypeId);
+                const tStyle = TYPE_COLOR_STYLES[tMeta.color] || TYPE_COLOR_STYLES.indigo;
+                const typeBadge = this.q(".sr-type-badge");
+                typeBadge.textContent = tMeta.name;
+                typeBadge.className = `sr-type-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${tStyle}`;
+
+                this.q(".sr-category-badge").textContent = q.category || "General";
+
+                const diffMeta = DIFFICULTY_META[q.difficulty] || DIFFICULTY_META.medium;
+                const diffBadge = this.q(".sr-difficulty-badge");
+                diffBadge.textContent = diffMeta.label;
+                diffBadge.className = `sr-difficulty-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${diffMeta.color}`;
+
+                this.q(".sr-title").textContent = q.title || "";
+
+                // Passage, Figures & Stem
+                this.renderPassageWithImagesInto(this.q(".sr-passage"), this.q(".sr-image-container"), q);
+                setFormattedText(this.q(".sr-stem"), q.question || "");
+
+                // Locked Completed MCQ vs Fill-in Display (Read-Only)
+                const optsEl = this.q(".sr-options-container");
+                const fillEl = this.q(".sr-fillin-container");
+                const fillInput = this.q(".sr-fillin-input");
+                const fillPrevTriesEl = this.q(".sr-fillin-prev-tries");
+                const fillNote = this.q(".sr-fillin-result-note");
+
+                if (prev.ansType === "fill_in") {
+                    optsEl.classList.add("hidden");
+                    optsEl.innerHTML = "";
+                    fillEl.classList.remove("hidden");
+
+                    fillInput.disabled = true;
+                    fillInput.readOnly = true;
+                    fillInput.value = prev.isUnanswered ? "Unanswered" : prev.finalFillInText;
+
+                    if (prev.isUnanswered) {
+                        fillInput.className = "sr-fillin-input w-full bg-slate-100 border-2 border-slate-300 rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-mono font-semibold text-slate-500 cursor-not-allowed";
+                    } else if (prev.finalMatched) {
+                        fillInput.className = "sr-fillin-input w-full bg-emerald-50 border-2 border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-mono font-bold text-emerald-900 cursor-not-allowed";
+                    } else {
+                        fillInput.className = "sr-fillin-input w-full bg-rose-50 border-2 border-rose-400 rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-mono font-bold text-rose-900 cursor-not-allowed";
+                    }
+
+                    if (prev.submittedAnswers.length > 0) {
+                        fillPrevTriesEl.classList.remove("hidden");
+                        fillPrevTriesEl.innerHTML = `<span class="text-slate-500 font-semibold">Submitted:</span>` + prev.submittedAnswers.map((val, stepIdx) => {
+                            const ok = isFillInAnswerMatch(val, q.correctAnswer, q.acceptedAnswers);
+                            const cls = ok
+                                ? "bg-emerald-100 text-emerald-700 border-emerald-200"
+                                : "bg-rose-100 text-rose-700 border-rose-200";
+                            const prefix = prev.submittedAnswers.length > 1 ? `#${stepIdx + 1}: ` : "";
+                            return `<span class="px-2 py-0.5 rounded-md border font-mono font-bold ${cls}">${prefix}${escapeHtml(val)} ${ok ? "✓" : "✕"}</span>`;
+                        }).join("");
+                    } else {
+                        fillPrevTriesEl.classList.add("hidden");
+                        fillPrevTriesEl.innerHTML = "";
+                    }
+
+                    fillNote.classList.remove("hidden");
+                    fillNote.className = solvedOnFirstTry
+                        ? "sr-fillin-result-note text-xs font-semibold rounded-lg px-3 py-2 border bg-emerald-50 text-emerald-800 border-emerald-200"
+                        : "sr-fillin-result-note text-xs font-semibold rounded-lg px-3 py-2 border bg-rose-50 text-rose-800 border-rose-200";
+                    fillNote.textContent = `Standard Answer: ${correctDisplay}`;
+                } else {
+                    fillEl.classList.add("hidden");
+                    optsEl.classList.remove("hidden");
+                    optsEl.innerHTML = "";
+                    const letters = ["A", "B", "C", "D"];
+                    const multiTry = prev.selectedIndices.length >= 2;
+
+                    (q.options || []).forEach((optText, idx) => {
+                        const isCorrectOpt = idx === q.correctIndex;
+                        const pickPositions = [];
+                        prev.selectedIndices.forEach((selIdx, pos) => {
+                            if (selIdx === idx) pickPositions.push(pos);
+                        });
+                        const wasPicked = pickPositions.length > 0;
+
+                        let cardClass = "w-full text-left p-3 sm:p-3.5 rounded-xl border-2 transition-all flex items-start gap-3 cursor-default ";
+                        let badgeClass = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 ";
+                        let statusTag = "";
+
+                        if (isCorrectOpt) {
+                            cardClass += "border-emerald-500 bg-emerald-50/75 text-emerald-950";
+                            badgeClass += "bg-emerald-600 text-white";
+                            if (wasPicked) {
+                                const tryLabel = multiTry ? ` (${pickPositions[pickPositions.length - 1] + 1}${pickPositions[pickPositions.length - 1] === 0 ? "st" : "nd"} Try)` : " · Your Answer";
+                                statusTag = `<span class="ml-auto text-xs font-bold text-emerald-700 flex-shrink-0">✓ Correct${tryLabel}</span>`;
+                            } else {
+                                statusTag = `<span class="ml-auto text-xs font-bold text-emerald-700 flex-shrink-0">✓ Correct Answer</span>`;
+                            }
+                        } else if (wasPicked) {
+                            cardClass += "border-rose-400 bg-rose-50/70 text-rose-900";
+                            badgeClass += "bg-rose-500 text-white";
+                            const tryLabel = multiTry
+                                ? pickPositions.map((p) => (p === 0 ? "1st Try" : "2nd Try")).join(" & ")
+                                : "Your Answer";
+                            statusTag = `<span class="ml-auto text-xs font-semibold text-rose-600 flex-shrink-0">✕ ${tryLabel}</span>`;
+                        } else {
+                            cardClass += "border-slate-200/80 bg-slate-50/50 text-slate-500";
+                            badgeClass += "bg-slate-200 text-slate-600";
+                        }
+
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.disabled = true;
+                        btn.className = cardClass;
+                        btn.innerHTML = `
+                            <span class="${badgeClass}">${letters[idx]}</span>
+                            <span class="text-xs sm:text-sm leading-relaxed flex-1 sr-opt-lbl"></span>
+                            ${statusTag}
+                        `;
+                        setFormattedText(btn.querySelector(".sr-opt-lbl"), optText);
+                        optsEl.appendChild(btn);
+                    });
+                }
+
+                // Tutor Hint
+                const hintBox = this.q(".sr-hint-box");
+                const hintBtn = this.q(".btn-sr-toggle-hint");
+                setFormattedText(this.q(".sr-hint-text"), q.hint || "Re-read the passage and eliminate choices that contradict the key details.");
+                hintBox.classList.toggle("hidden", !rev.showHint);
+                hintBtn.textContent = rev.showHint ? "💡 Hide Tutor Hint" : "💡 Show Tutor Hint";
+                hintBtn.classList.toggle("hidden", this.state.config.allowHints === false);
+
+                // Explanation Toggle & Inline Box
+                const expBtn = this.q(".btn-sr-toggle-explanation");
+                expBtn.textContent = rev.showExplanation ? "🙈 Hide Explanation" : "📖 Show Explanation";
+
+                const expBox = this.q(".sr-explanation-box");
+                const resultHeader = this.q(".sr-result-header");
+                expBox.classList.toggle("hidden", !rev.showExplanation);
+                if (rev.showExplanation) {
+                    setFormattedText(this.q(".sr-explanation-text"), q.explanation || "No explanation provided.");
+                    if (solvedOnFirstTry) {
+                        resultHeader.className = "sr-result-header flex items-center gap-2 font-bold text-sm text-emerald-700";
+                        resultHeader.textContent = `✅ Correct! (Answer: ${correctDisplay})`;
+                    } else if (prev.isUnanswered) {
+                        resultHeader.className = "sr-result-header flex items-center gap-2 font-bold text-sm text-slate-700";
+                        resultHeader.textContent = `⚪ Unanswered — Correct Answer: ${correctDisplay}`;
+                    } else if (recoveredOnSecondTry) {
+                        resultHeader.className = "sr-result-header flex items-center gap-2 font-bold text-sm text-rose-700";
+                        resultHeader.textContent = `⚠️ Found ${correctDisplay} on 2nd try — Counted as Missed`;
+                    } else {
+                        resultHeader.className = "sr-result-header flex items-center gap-2 font-bold text-sm text-rose-700";
+                        resultHeader.textContent = `❌ Incorrect — Correct Answer: ${correctDisplay}`;
+                    }
+                }
             }
         }
 
@@ -3432,9 +5378,49 @@
             });
         });
 
-        // Shared Popup Explanation Controls
+        // Shared Popup Explanation Controls (Play / Pause / Resume / Replay)
+        function syncPopupPauseBtnUI(mode) {
+            const btn = document.getElementById("btn-pause-resume-popup");
+            if (!btn) return;
+            btn.textContent = mode === "paused" ? "▶️ Resume" : "⏸️ Pause";
+        }
+        document.getElementById("btn-pause-resume-popup")?.addEventListener("click", async () => {
+            if (activeAudio) {
+                if (!activeAudio.paused) {
+                    activeAudio.pause();
+                    setPopupStatus("paused", "Audio paused — click Resume to continue.");
+                    syncPopupPauseBtnUI("paused");
+                } else {
+                    try {
+                        await activeAudio.play();
+                        setPopupStatus("playing", "Tutor is explaining...");
+                        syncPopupPauseBtnUI("playing");
+                    } catch {}
+                }
+                return;
+            }
+            if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                    setPopupStatus("playing", "Tutor is explaining...");
+                    syncPopupPauseBtnUI("playing");
+                } else {
+                    window.speechSynthesis.pause();
+                    setPopupStatus("paused", "Audio paused — click Resume to continue.");
+                    syncPopupPauseBtnUI("paused");
+                }
+            } else if (activePopupContext) {
+                syncPopupPauseBtnUI("playing");
+                openExplanationPopup(
+                    activePopupContext.subjectDef,
+                    activePopupContext.question,
+                    activePopupContext.correctDisplay
+                );
+            }
+        });
         document.getElementById("btn-replay-explanation-popup").addEventListener("click", () => {
             if (activePopupContext) {
+                syncPopupPauseBtnUI("playing");
                 openExplanationPopup(
                     activePopupContext.subjectDef,
                     activePopupContext.question,
