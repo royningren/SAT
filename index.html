@@ -2691,78 +2691,7 @@
                 .trim();
         }
 
-        const DEFAULT_GCLOUD_TTS_CONFIG = {
-            apiKey: "",
-            modelTier: "Chirp3-HD",
-            voiceName: "en-US-Chirp3-HD-Aoede",
-            speakingRate: 1
-        };
-
-        const sharedCloudTtsConfigs = {};
         const pendingAudioGenerationPromises = new Map();
-
-        function resolveEffectiveTtsConfig(subjectDef) {
-            return null; // V2 security: TTS API key is kept strictly server/admin-only
-            const candidates = [
-                sharedCloudTtsConfigs[subjectDef.appId],
-                subjectDef?.lsKeys?.GCLOUD_TTS_CONFIG ? readLS(subjectDef.lsKeys.GCLOUD_TTS_CONFIG, null) : null,
-                ...Object.values(sharedCloudTtsConfigs),
-                readLS("sat_gcloud_tts_config_v1", null),
-                readLS("sat_math_gcloud_tts_config_v1", null)
-            ];
-            for (const c of candidates) {
-                if (c && String(c.apiKey || "").trim()) {
-                    return {
-                        ...DEFAULT_GCLOUD_TTS_CONFIG,
-                        ...c,
-                        apiKey: String(c.apiKey).trim()
-                    };
-                }
-            }
-            return null;
-        }
-
-        async function synthesizeEnglishAudioBase64(rawText, ttsCfg) {
-            const apiKey = String(ttsCfg?.apiKey || "").trim();
-            if (!apiKey) throw new Error("Google Cloud TTS API key is not configured");
-            const englishText = prepareSpeechText(rawText);
-            if (!englishText) throw new Error("Explanation text is empty");
-
-            const voiceName = ttsCfg.voiceName || DEFAULT_GCLOUD_TTS_CONFIG.voiceName;
-            const speakingRate = Number(ttsCfg.speakingRate) || 1;
-            const isChirp3 = /Chirp3-HD/i.test(voiceName);
-
-            const body = {
-                input: { text: englishText },
-                voice: {
-                    languageCode: "en-US",
-                    name: voiceName
-                },
-                audioConfig: {
-                    audioEncoding: "MP3",
-                    ...(isChirp3 ? {} : { speakingRate })
-                }
-            };
-
-            const res = await fetch(
-                `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(apiKey)}`,
-                {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(body)
-                }
-            );
-            const data = await res.json();
-            if (!res.ok || !data.audioContent) {
-                throw new Error(data?.error?.message || `TTS HTTP ${res.status}`);
-            }
-            return {
-                audioBase64: data.audioContent,
-                mimeType: "audio/mpeg",
-                voiceName,
-                englishText
-            };
-        }
 
         const recentAudioDispatchFailTimestamps = new Map();
         const pendingAudioPreloadPromises = new Map();
@@ -2953,8 +2882,6 @@
                                 doc(db, "question_banks", subjectDef.key, "audio_tasks", qId),
                                 {
                                     questionId: qId,
-                                    questionTitle: question.title || "",
-                                    explanation: rawText,
                                     status: "pending",
                                     trigger: "student_first_wrong",
                                     requestedAt: Date.now()
@@ -3063,8 +2990,6 @@
                             doc(db, "question_banks", subjectDef.key, taskCol, qId),
                             {
                                 questionId: qId,
-                                questionTitle: question.title || "",
-                                explanation: rawText,
                                 status: "pending",
                                 trigger: isMock ? "mock_result_review" : "explanation_review",
                                 requestedAt: Date.now()
